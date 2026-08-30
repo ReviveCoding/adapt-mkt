@@ -65,6 +65,22 @@ def test_shape_and_dtype_validation() -> None:
         stabilize_covariance(np.eye(3, dtype=np.int64))
 
 
+def test_yaml_numeric_strings_are_converted_at_boundary() -> None:
+    config = CovarianceConfig.from_mapping(
+        {
+            "eigen_floor_relative": "1.0e-10",
+            "eigen_floor_absolute": "1.0e-12",
+            "initial_jitter_relative": "1.0e-12",
+            "maximum_jitter_relative": "1.0e-8",
+            "maximum_relative_correction": "1.0e-6",
+            "maximum_condition_number": "1.0e12",
+            "cholesky_attempts": 6,
+        }
+    )
+    assert config.maximum_condition_number == 1.0e12
+    assert stabilize_covariance(np.eye(3), config=config).diagnostics.qualification_passed
+
+
 def test_eigh_fallback_is_explicit(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         np.linalg,

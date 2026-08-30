@@ -12,18 +12,19 @@ from adapt_mkt.protocol_v2.freeze import verify_v2_manifest
 
 def main() -> None:
     root = Path.cwd()
-    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2.json"
+    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     verification = verify_v2_manifest(root, manifest)
-    sequential_path = root / "artifacts/protocol_v2/locked/sequential_summary.json"
-    meridian_path = root / "artifacts/protocol_v2/locked/meridian_posterior_receipt.json"
-    geolift_path = root / "artifacts/protocol_v2/locked/geolift_e12_summary.json"
+    locked = root / "artifacts/protocol_v2/locked/recovery_2"
+    sequential_path = locked / "sequential_summary.json"
+    meridian_path = locked / "meridian_posterior_receipt.json"
+    geolift_path = locked / "geolift_e12_summary.json"
     required = (sequential_path, meridian_path, geolift_path)
     missing = [str(path.relative_to(root)) for path in required if not path.is_file()]
     if missing:
         raise RuntimeError(f"protocol-v2 locked evidence missing: {missing}")
     artifacts = [json.loads(path.read_text(encoding="utf-8")) for path in required]
-    units = list((root / "artifacts/protocol_v2/locked/units/sequential").rglob("*.json"))
+    units = list((locked / "units/sequential").rglob("*.json"))
     v1_tag = subprocess.run(
         ["git", "rev-list", "-n", "1", "protocol-freeze-v1"],
         check=True,
@@ -31,11 +32,22 @@ def main() -> None:
         text=True,
     ).stdout.strip()
     v2_tag = subprocess.run(
+        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-2"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    v2_attempt_1_tag = subprocess.run(
         ["git", "rev-list", "-n", "1", "protocol-freeze-v2"],
         check=True,
         capture_output=True,
         text=True,
     ).stdout.strip()
+    attempt_1_unit = (
+        root
+        / "artifacts/protocol_v2/locked/units/sequential/fixed"
+        / "3946753070_C5_certainty_equivalent_mpc.json"
+    )
     v1_diff = subprocess.run(
         [
             "git",
@@ -54,6 +66,11 @@ def main() -> None:
         "v1_freeze_tag_preserved": v1_tag == "9c6063ab8a321f3cea305303d1915a7bd896db96",
         "v1_locked_evidence_unchanged": v1_diff.returncode == 0,
         "v2_freeze_tag_resolves": len(v2_tag) == 40,
+        "v2_attempt_1_tag_preserved": v2_attempt_1_tag
+        == "0b4588b41ee9a1997d539596ff085c24aca2b98f",
+        "v2_attempt_1_unit_preserved": attempt_1_unit.is_file()
+        and sha256_file(attempt_1_unit)
+        == "a28cd4b2709ae510927c1ccccf13afb3f751702aff6afe01072d1d9dda5cbf8a",
         "locked_identity_consistent": all(
             artifact.get("protocol_identity") == verification.protocol_identity
             for artifact in artifacts

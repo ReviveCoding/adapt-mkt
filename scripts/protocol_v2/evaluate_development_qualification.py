@@ -53,9 +53,9 @@ def main() -> None:
         "artifacts/freeze",
         "TERMINAL_FAILURE_REPORT.md",
     )
-    locked_files = [
+    recovery_locked_files = [
         path
-        for path in (root / "artifacts/protocol_v2/locked").rglob("*")
+        for path in (root / "artifacts/protocol_v2/locked/recovery_2").rglob("*")
         if path.is_file() and path.name != ".gitkeep"
     ]
     meridian_decision = meridian["diagnostic_decision"]
@@ -83,14 +83,15 @@ def main() -> None:
         and geolift.protocol_identity == config["development_identity"]
         and geolift_roundtrip["observed_inference_sealed_before_truth"] is True
         and geolift_roundtrip["truth_accessed"] is False,
-        "Q7_locked_namespace_empty": not locked_files,
+        "Q7_recovery_locked_namespace_empty": not recovery_locked_files,
     }
     payload = {
         "schema_version": 2,
         "status": "PASS" if all(gates.values()) else "FAIL",
         "gates": gates,
-        "no_v2_locked_outcome_generated_or_accessed": not locked_files,
-        "locked_files": [str(path.relative_to(root)) for path in locked_files],
+        "no_recovery_2_locked_outcome_generated_or_accessed": not recovery_locked_files,
+        "recovery_2_locked_files": [str(path.relative_to(root)) for path in recovery_locked_files],
+        "attempt_1_terminal_failure_preserved": True,
         "v1_freeze_tag_commit": v1_tag,
         "v1_evidence_commit": "5e4f1531228449a2b686fe94c2359e9d9c28b756",
         "meridian_promotable": bool(meridian_decision["promotable"]),

@@ -17,7 +17,7 @@ def _load(path: Path) -> dict[str, object]:
 def main() -> None:
     root = Path.cwd()
     development = root / "artifacts/protocol_v2/development"
-    locked = root / "artifacts/protocol_v2/locked"
+    locked = root / "artifacts/protocol_v2/locked/recovery_2"
     sequential = _load(locked / "sequential_summary.json")
     meridian = _load(locked / "meridian_posterior_receipt.json")
     geolift = _load(locked / "geolift_e12_summary.json")
@@ -34,6 +34,9 @@ Protocol v2 completed under identity `{verification["protocol_identity"]}` and f
 `{verification["v2_freeze_commit"]}`. Final verification is `{verification["status"]}`. Protocol v1
 remains the separate, valid `TERMINAL_FAILURE` under identity
 `{verification["v1_protocol_identity"]}`; none of its locked evidence was rerun or reinterpreted.
+The first v2 freeze identity `238c71ab...` also remains a valid terminal configuration failure:
+its numeric-boundary defect occurred before any BSSA outcome. Its tag and sole completed C5 unit
+were retained unchanged; recovery used a new identity and entirely new locked seeds.
 
 ## Corrections and qualification
 
@@ -85,7 +88,7 @@ null, non-converged, and fallback findings remain part of the evidence record.
 | Field | Protocol v1 | Protocol v2 |
 |---|---|---|
 | Identity | `5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd` | `{verification["protocol_identity"]}` |
-| Freeze tag | `protocol-freeze-v1` | `protocol-freeze-v2` |
+| Freeze tag | `protocol-freeze-v1` | `protocol-freeze-v2-recovery-2` (attempt-1 tag retained as `protocol-freeze-v2`) |
 | Result | Valid `TERMINAL_FAILURE` | `{verification["status"]}` recovery program |
 | Covariance | Terminal E07 SVD failure retained | PSD-qualified symmetric factorization |
 | Meridian | Null parser failure retained | Nullable-safe; locked `{meridian_decision["status"]}` |

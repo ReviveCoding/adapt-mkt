@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "status": "TERMINAL_FAILURE",
+  "protocol_identity": "238c71abd8c737965aed46627b75e2cfcd0451eaaecc39a8a2274a6f655533d9",
+  "freeze_commit": "0b4588b41ee9a1997d539596ff085c24aca2b98f",
+  "freeze_tag": "protocol-freeze-v2",
+  "failure_stage": "locked sequential first stochastic unit",
+  "failing_unit": "fixed/3946753070_C6_risk_neutral_stochastic_mpc",
+  "exception": "TypeError: '>' not supported between instances of 'float' and 'str'",
+  "mechanism": "PyYAML parsed frozen scientific-notation covariance tolerances as strings; the locked runner passed them into CovarianceConfig without numeric boundary conversion.",
+  "bssa_outcome_generated": false,
+  "completed_units": [
+    "artifacts/protocol_v2/locked/units/sequential/fixed/3946753070_C5_certainty_equivalent_mpc.json"
+  ],
+  "completed_unit_sha256": "a28cd4b2709ae510927c1ccccf13afb3f751702aff6afe01072d1d9dda5cbf8a",
+  "locked_start_sha256": "12844873ca60c0895ad8c1d31047c2cab674982eb9740be6dea90314c7b9b32e",
+  "freeze_manifest_sha256": "9d60031e7ab543d4e1a0729554dbb8151b360d6608a746cdcc88f417001723a0",
+  "preservation_rule": "Do not modify, delete, move, overwrite, or reuse this attempt's locked artifacts as recovery evidence."
+}

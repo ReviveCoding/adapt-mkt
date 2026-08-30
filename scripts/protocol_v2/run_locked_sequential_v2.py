@@ -26,13 +26,13 @@ from adapt_mkt.statistics.paired import paired_bootstrap
 
 def _context(root: Path) -> tuple[str, dict[str, Any]]:
     manifest = json.loads(
-        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2.json").read_text()
+        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json").read_text()
     )
     verification = verify_v2_manifest(root, manifest)
     if not verification.valid:
         raise RuntimeError(f"protocol-v2 protected source changed: {verification}")
     start = json.loads(
-        (root / "artifacts/protocol_v2/locked/locked_start_receipt.json").read_text()
+        (root / "artifacts/protocol_v2/locked/recovery_2/locked_start_receipt.json").read_text()
     )
     if start["protocol_identity"] != verification.protocol_identity:
         raise RuntimeError("protocol-v2 locked-start identity mismatch")
@@ -46,7 +46,7 @@ def main() -> None:
     root = Path.cwd()
     require_jax_gpu()
     identity, raw = _context(root)
-    output = root / "artifacts/protocol_v2/locked/sequential_summary.json"
+    output = root / "artifacts/protocol_v2/locked/recovery_2/sequential_summary.json"
     if output.exists():
         existing = json.loads(output.read_text(encoding="utf-8"))
         if existing.get("protocol_identity") != identity:
@@ -66,7 +66,7 @@ def main() -> None:
         structural_break_probability=float(simulator["structural_break_probability"]),
         outcome_delay=int(simulator["outcome_delay"]),
     )
-    covariance = CovarianceConfig(**raw["covariance"])
+    covariance = CovarianceConfig.from_mapping(raw["covariance"])
     planner_raw = raw["planner"]
     planner = PlannerConfig(
         horizon=int(planner_raw["horizon"]),
@@ -84,7 +84,7 @@ def main() -> None:
     indices = [int(index) for index in raw["seed_derivation"]["world_indices"]]
     seeds = [derive_v2_seed(identity, "locked:sequential:world", index) for index in indices]
     rows: list[dict[str, Any]] = []
-    units_root = root / "artifacts/protocol_v2/locked/units/sequential"
+    units_root = root / "artifacts/protocol_v2/locked/recovery_2/units/sequential"
     for seed in seeds:
         tape = generate_world_tape(config, seed)
         for budget_mode, equality in (("fixed", True), ("flexible", False)):

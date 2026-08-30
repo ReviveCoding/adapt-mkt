@@ -10,7 +10,7 @@
         "scripts"
       ],
       "returncode": 0,
-      "seconds": 0.2215163221117109,
+      "seconds": 0.2245366838760674,
       "stderr_tail": "",
       "stdout_tail": "104 files already formatted\n"
     },
@@ -23,7 +23,7 @@
         "scripts"
       ],
       "returncode": 0,
-      "seconds": 0.20256903604604304,
+      "seconds": 0.2107890690676868,
       "stderr_tail": "",
       "stdout_tail": "All checks passed!\n"
     },
@@ -33,7 +33,7 @@
         "src"
       ],
       "returncode": 0,
-      "seconds": 13.069641109090298,
+      "seconds": 11.507875938899815,
       "stderr_tail": "",
       "stdout_tail": "Success: no issues found in 45 source files\n"
     },
@@ -43,9 +43,9 @@
         "-q"
       ],
       "returncode": 0,
-      "seconds": 108.25792465801351,
+      "seconds": 102.7184646341484,
       "stderr_tail": "",
-      "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n=============================== warnings summary ===============================\ntests/integration/test_meridian_loader.py::test_official_meridian_schema_auto_detection\n  /mnt/c/Users/bjw-0/Downloads/adapt-mkt/.venv/lib/python3.12/site-packages/tensorflow_probability/python/internal/backend/jax/ops.py:684: DeprecationWarning: jax.core.pytype_aval_mappings is deprecated.\n    jax.core.pytype_aval_mappings[onp.ndarray])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n74 passed, 1 warning in 104.23s (0:01:44)\n"
+      "stdout_tail": "........................................................................ [ 96%]\n...                                                                      [100%]\n=============================== warnings summary ===============================\ntests/integration/test_meridian_loader.py::test_official_meridian_schema_auto_detection\n  /mnt/c/Users/bjw-0/Downloads/adapt-mkt/.venv/lib/python3.12/site-packages/tensorflow_probability/python/internal/backend/jax/ops.py:684: DeprecationWarning: jax.core.pytype_aval_mappings is deprecated.\n    jax.core.pytype_aval_mappings[onp.ndarray])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n75 passed, 1 warning in 98.24s (0:01:38)\n"
     }
   ],
   "coverage_scope": {

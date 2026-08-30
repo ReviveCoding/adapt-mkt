@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
+from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
@@ -23,6 +25,41 @@ class CovarianceConfig:
     maximum_relative_correction: float = 1e-6
     maximum_condition_number: float = 1e12
     cholesky_attempts: int = 6
+
+    @classmethod
+    def from_mapping(cls, values: Mapping[str, Any]) -> CovarianceConfig:
+        """Validate numeric configuration at the YAML/JSON boundary."""
+        required = {
+            "eigen_floor_relative",
+            "eigen_floor_absolute",
+            "initial_jitter_relative",
+            "maximum_jitter_relative",
+            "maximum_relative_correction",
+            "maximum_condition_number",
+            "cholesky_attempts",
+        }
+        missing = required - values.keys()
+        extra = values.keys() - required
+        if missing or extra:
+            raise ValueError(
+                f"invalid covariance configuration keys: missing={missing}, extra={extra}"
+            )
+        try:
+            result = cls(
+                eigen_floor_relative=float(values["eigen_floor_relative"]),
+                eigen_floor_absolute=float(values["eigen_floor_absolute"]),
+                initial_jitter_relative=float(values["initial_jitter_relative"]),
+                maximum_jitter_relative=float(values["maximum_jitter_relative"]),
+                maximum_relative_correction=float(values["maximum_relative_correction"]),
+                maximum_condition_number=float(values["maximum_condition_number"]),
+                cholesky_attempts=int(values["cholesky_attempts"]),
+            )
+        except (TypeError, ValueError) as error:
+            raise ValueError("covariance configuration contains non-numeric values") from error
+        numeric = asdict(result)
+        if any(float(value) <= 0.0 for value in numeric.values()):
+            raise ValueError("covariance configuration values must be positive")
+        return result
 
 
 DEFAULT_COVARIANCE_CONFIG = CovarianceConfig()
