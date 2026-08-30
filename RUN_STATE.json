@@ -6,9 +6,9 @@
     "sha256": "9154d40798350f9d1b014586f50d54ae483bc937b47681e5c0ba87fed20ee6eb"
   },
   "created_at": "2026-08-30T07:07:43.3611831-04:00",
-  "updated_at": "2026-08-30T09:01:00-04:00",
+  "updated_at": "2026-08-30T10:43:00-04:00",
   "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
-  "locked_evaluation_started": false,
+  "locked_evaluation_started": true,
   "phase_status": {
     "phase_00": "COMPLETE",
     "phase_01": "COMPLETE",
@@ -22,20 +22,75 @@
     "phase_09": "COMPLETE",
     "phase_10": "COMPLETE",
     "phase_11": "COMPLETE",
-    "phase_12": "IN_PROGRESS",
-    "phase_13": "PENDING",
-    "phase_14": "PENDING",
-    "phase_15": "PENDING",
-    "phase_16": "PENDING",
-    "phase_17": "PENDING",
-    "phase_18": "PENDING",
-    "phase_19": "PENDING",
-    "phase_20": "PENDING"
+    "phase_12": "COMPLETE",
+    "phase_13": "COMPLETE",
+    "phase_14": "TERMINAL_FAILURE",
+    "phase_15": "COMPLETE",
+    "phase_16": "TERMINAL_FAILURE",
+    "phase_17": "COMPLETE_WITH_TERMINAL_FAILURE",
+    "phase_18": "BLOCKED_BY_INCOMPLETE_LOCKED_RESULTS",
+    "phase_19": "BLOCKED_BY_INCOMPLETE_LOCKED_RESULTS",
+    "phase_20": "COMPLETE_WITH_TERMINAL_EVIDENCE_COMMIT"
   },
-  "completed_artifact_hashes": {},
-  "next_valid_step": "Create the immutable protocol manifest, commit, and annotate protocol-freeze-v1",
-  "failures": [],
-  "retry_eligibility": {},
+  "completed_artifact_hashes": {
+    "artifacts/locked/E03.json": "a5042da0c1ed328c536003a2438761a7d2118207d75f828a8c1a3be7410fc967",
+    "artifacts/locked/E06.json": "0a458a6cbdfc352df54fecbc4e7ebb502010a5c46b6a5adcc68ba87f152f6832",
+    "artifacts/locked/recommendation_receipt.json": "9752504f8a0c4ae5acf98e606f971822193a072081d6643aae103531341c195b",
+    "artifacts/locked/E10_static_full.json": "8ecee1ec469887d2707beefdd1e4743d575fe8f35d3457bb0296e180da8a524a",
+    "artifacts/freeze/freeze_receipt.md": "8b659e072f2b7f5ca45dca0a8713ba2daade5cff4229229f083d69c960efebd9"
+  },
+  "next_valid_step": "Commit preserved evidence; any scientific recovery requires a new protocol identity",
+  "failures": [
+    {
+      "phase": "phase_14",
+      "unit": "E06/10013_BSSA",
+      "attempt": 1,
+      "classification": "infrastructure_numerical_backend",
+      "error": "numpy.linalg.LinAlgError: SVD did not converge while drawing from the frozen covariance",
+      "valid_artifact_exists": false
+    },
+    {
+      "phase": "phase_14",
+      "unit": "E07/10004_C6_risk_neutral_stochastic_mpc",
+      "attempt": 2,
+      "classification": "infrastructure_numerical_backend",
+      "error": "numpy.linalg.LinAlgError: SVD did not converge while drawing from the frozen covariance",
+      "valid_artifact_exists": false
+    },
+    {
+      "phase": "phase_14",
+      "unit": "E07/10014_C6_risk_neutral_stochastic_mpc",
+      "attempt": 3,
+      "classification": "terminal_after_infrastructure_retries_exhausted",
+      "error": "numpy.linalg.LinAlgError: SVD did not converge while drawing from the frozen covariance",
+      "valid_artifact_exists": false
+    },
+    {
+      "phase": "phase_14",
+      "unit": "E10/rolling_orchestrator",
+      "attempt": 1,
+      "classification": "terminal_protected_postprocessing_bug_after_retries_exhausted",
+      "error": "TypeError: float() argument must be a string or a real number, not NoneType for non-promotable max_r_hat",
+      "valid_artifact_exists": false,
+      "completed_independent_artifact": "artifacts/locked/E10_static_full.json"
+    },
+    {
+      "phase": "phase_16",
+      "unit": "E12/95001_parser",
+      "attempt": 1,
+      "classification": "terminal_protected_r_output_parser_after_retries_exhausted",
+      "error": "actual GeoLift MultiCell inference completed, but frozen parser could not identify two cell summaries",
+      "valid_artifact_exists": false,
+      "truth_accessed_by_scoring_process": false
+    }
+  ],
+  "retry_eligibility": {
+    "E06/10013_BSSA": "RESOLVED_BY_UNCHANGED_RETRY_1_OF_2",
+    "E07/10004_C6_risk_neutral_stochastic_mpc": "RESOLVED_BY_FINAL_UNCHANGED_RETRY_2_OF_2; RETRIES_EXHAUSTED",
+    "E07/10014_C6_risk_neutral_stochastic_mpc": "TERMINAL_FAILURE; RETRY_PROHIBITED",
+    "E10/rolling_orchestrator": "TERMINAL_FAILURE; RETRY_PROHIBITED",
+    "E12/95001_parser": "TERMINAL_FAILURE; RETRY_PROHIBITED"
+  },
   "repository": {
     "root_windows": "C:/Users/bjw-0/Downloads/adapt-mkt",
     "root_wsl": "/mnt/c/Users/bjw-0/Downloads/adapt-mkt",

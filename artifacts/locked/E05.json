@@ -1,0 +1,11 @@
+{
+  "canonical_design": {
+    "condition_number": 1.0,
+    "dimension": 4,
+    "rank": 4
+  },
+  "experiment": "E05",
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED",
+  "qualification": "PASS"
+}

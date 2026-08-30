@@ -1,0 +1,27 @@
+{
+  "cells": {
+    "cell_1": {
+      "average_att_per_period": 5.499793210624865,
+      "cumulative_incremental_y": 65.99751852749837,
+      "locations": [
+        "geo_00"
+      ],
+      "percent_lift": 0.10231284661603213
+    },
+    "cell_2": {
+      "average_att_per_period": 6.2595837640742475,
+      "cumulative_incremental_y": 75.11500516889097,
+      "locations": [
+        "geo_01"
+      ],
+      "percent_lift": 0.13566101797345137
+    }
+  },
+  "observed_path": "artifacts/locked/e12_observed/95002.csv",
+  "observed_sha256": "78977f2d1c71c7411cca07cdf1f3ebf843e33b7f3ed90b19e002dac378d4f666",
+  "outcome_scale": 3.0,
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED_HIDDEN_UNTIL_INFERENCE_SEALED",
+  "replication_seed": 95002,
+  "selected_policy": "C5_certainty_equivalent_mpc"
+}

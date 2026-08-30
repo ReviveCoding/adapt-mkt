@@ -1,0 +1,139 @@
+{
+  "estimand": "paired mean WorldTape-level cumulative incremental value difference",
+  "experiment": "E06",
+  "primary_contrast": {
+    "alternative": "BSSA greater than strongest baseline",
+    "ci_lower": -275.6485654680231,
+    "ci_upper": -67.86318263558378,
+    "estimate": -188.6442514211194,
+    "one_sided_p": 0.9978069118058008,
+    "standardized_effect": -0.837476801081386
+  },
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED",
+  "secondary_holm_family": [
+    {
+      "comparator": "C0_equal",
+      "holm_adjusted_p": 0.5437227784819695,
+      "mean_difference": -138.50416612301342,
+      "raw_two_sided_p": 0.5437227784819695
+    },
+    {
+      "comparator": "C1_trailing_efficiency",
+      "holm_adjusted_p": 1.4556887126709374e-05,
+      "mean_difference": 3943.151999233927,
+      "raw_two_sided_p": 4.8522957089031245e-06
+    },
+    {
+      "comparator": "C2_myopic_greedy",
+      "holm_adjusted_p": 1.32204526994415e-07,
+      "mean_difference": 439808.7038035348,
+      "raw_two_sided_p": 3.305113174860375e-08
+    },
+    {
+      "comparator": "C3_linucb",
+      "holm_adjusted_p": 7.139774326383641e-08,
+      "mean_difference": 306953.33890778455,
+      "raw_two_sided_p": 1.4279548652767282e-08
+    },
+    {
+      "comparator": "C4_thompson",
+      "holm_adjusted_p": 8.520887117778515e-09,
+      "mean_difference": 450000.8887643967,
+      "raw_two_sided_p": 1.4201478529630857e-09
+    },
+    {
+      "comparator": "C6_risk_neutral_stochastic_mpc",
+      "holm_adjusted_p": 0.013583111938686282,
+      "mean_difference": -73.40481265516064,
+      "raw_two_sided_p": 0.006791555969343141
+    }
+  ],
+  "status": "PASS",
+  "strongest_baseline": "C5_certainty_equivalent_mpc",
+  "summary": {
+    "BSSA": {
+      "lower_tail_20_percent": 412597.321137435,
+      "maximum": 799439.1556274095,
+      "mean": 566876.0820951064,
+      "minimum": 396211.45980576583,
+      "n_worlds": 16,
+      "standard_error": 37398.5223775562
+    },
+    "C0_equal": {
+      "lower_tail_20_percent": 412176.70640870056,
+      "maximum": 800668.9868065121,
+      "mean": 567014.5862612294,
+      "minimum": 395424.5555786952,
+      "n_worlds": 16,
+      "standard_error": 37512.921300982474
+    },
+    "C1_trailing_efficiency": {
+      "lower_tail_20_percent": 407022.66962100955,
+      "maximum": 798287.2687902967,
+      "mean": 562932.9300958724,
+      "minimum": 386912.6085885727,
+      "n_worlds": 16,
+      "standard_error": 37582.01003884957
+    },
+    "C2_myopic_greedy": {
+      "lower_tail_20_percent": 88713.42678460061,
+      "maximum": 198751.89635601902,
+      "mean": 127067.37829157154,
+      "minimum": 54488.52148393231,
+      "n_worlds": 16,
+      "standard_error": 8291.302766994404
+    },
+    "C3_linucb": {
+      "lower_tail_20_percent": 208798.05477290103,
+      "maximum": 347091.83623670443,
+      "mean": 259922.74318732182,
+      "minimum": 193132.46906432268,
+      "n_worlds": 16,
+      "standard_error": 11910.84474883256
+    },
+    "C4_thompson": {
+      "lower_tail_20_percent": 98465.24513147236,
+      "maximum": 147720.7720442765,
+      "mean": 116875.19333070959,
+      "minimum": 94406.27625166612,
+      "n_worlds": 16,
+      "standard_error": 4002.1161707903625
+    },
+    "C5_certainty_equivalent_mpc": {
+      "lower_tail_20_percent": 412889.2662522741,
+      "maximum": 799775.902321284,
+      "mean": 567064.7263465275,
+      "minimum": 396411.8384561894,
+      "n_worlds": 16,
+      "standard_error": 37383.27008219794
+    },
+    "C6_risk_neutral_stochastic_mpc": {
+      "lower_tail_20_percent": 412645.08510850626,
+      "maximum": 799613.4761760187,
+      "mean": 566949.4869077615,
+      "minimum": 396275.5117156161,
+      "n_worlds": 16,
+      "standard_error": 37407.28687365123
+    }
+  },
+  "unit_artifact_count": 128,
+  "world_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016
+  ]
+}

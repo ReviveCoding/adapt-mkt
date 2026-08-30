@@ -1,0 +1,55 @@
+{
+  "experiment": "E02A",
+  "label": "allocator isolation; not closed loop",
+  "rows": [
+    {
+      "max_cell": 250.0,
+      "policy": "C0_equal",
+      "spend": 8000.0,
+      "truth_evaluated_one_step_value": 1915.8532003306238
+    },
+    {
+      "max_cell": 250.0,
+      "policy": "C1_trailing_efficiency",
+      "spend": 8000.0,
+      "truth_evaluated_one_step_value": 1915.8532003306238
+    },
+    {
+      "max_cell": 3752.6409107677955,
+      "policy": "C2_myopic_greedy",
+      "spend": 7999.999999999996,
+      "truth_evaluated_one_step_value": 496.01326627497946
+    },
+    {
+      "max_cell": 2463.686627713705,
+      "policy": "C3_linucb",
+      "spend": 8000.000000000013,
+      "truth_evaluated_one_step_value": 809.0752774260405
+    },
+    {
+      "max_cell": 4328.430258976081,
+      "policy": "C4_thompson",
+      "spend": 8000.000000000004,
+      "truth_evaluated_one_step_value": 227.5398508046853
+    },
+    {
+      "max_cell": 336.10021209716797,
+      "policy": "C5_certainty_equivalent_mpc",
+      "spend": 8000.0,
+      "truth_evaluated_one_step_value": 1918.8580614989078
+    },
+    {
+      "max_cell": 374.2631754875183,
+      "policy": "C6_risk_neutral_stochastic_mpc",
+      "spend": 8000.0,
+      "truth_evaluated_one_step_value": 1917.0133847398877
+    },
+    {
+      "max_cell": 338.18466091156006,
+      "policy": "BSSA",
+      "spend": 8000.0,
+      "truth_evaluated_one_step_value": 1914.8780168264075
+    }
+  ],
+  "world_seed": 101
+}

@@ -1,0 +1,12 @@
+{
+  "calibration_error": 0.0031250000000000444,
+  "experiment": "E04",
+  "interval_coverage": 0.953125,
+  "interval_width": 29.904019640616752,
+  "mae": 6.04107581592433,
+  "pinball_loss": 3.020537907962165,
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED",
+  "rmse": 7.624677314456595,
+  "split": "independent locked WorldTape seeds; time order preserved within geo panels"
+}

@@ -1,0 +1,11 @@
+{
+  "pairwise_disjoint": true,
+  "split_rule": "row-index SplitMix64 70/15/15 then deterministic bottom-k",
+  "split_seed": 93101,
+  "test_index_hash": "a3bba37ec0aaca3b2f2dd2c754b2f323d7a5761271c19108be15daaec5f26802",
+  "test_rows": 500000,
+  "training_index_hash": "f18dd3dd35dede07230096d81c17449c8d346955f2e81662daa8d351ffd89650",
+  "training_rows": 500000,
+  "validation_index_hash": "5928902ae95aad73e324cf78d78d485c1751e534a99ab94ec9a5a848e77624ba",
+  "validation_rows": 200000
+}

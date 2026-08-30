@@ -1,0 +1,12 @@
+{
+  "bssa_promoted": false,
+  "created_at": "2026-08-30T10:38:11.236987-04:00",
+  "e06_sha256": "0a458a6cbdfc352df54fecbc4e7ebb502010a5c46b6a5adcc68ba87f152f6832",
+  "geolift_truth_generated_before_receipt": false,
+  "primary_estimate": -188.6442514211194,
+  "primary_one_sided_p": 0.9978069118058008,
+  "promotion_rule": "select BSSA only if the E06 paired estimate is positive, one-sided p is below 0.05, and all feasibility gates pass; otherwise select frozen C5",
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED_RECOMMENDATION_FROZEN",
+  "selected_policy": "C5_certainty_equivalent_mpc"
+}

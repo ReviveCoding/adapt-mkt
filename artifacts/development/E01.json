@@ -1,0 +1,27 @@
+{
+  "adstock_zero_decay": [
+    0.0,
+    0.0
+  ],
+  "exact_dp_path": [
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "exact_dp_value": 5.0,
+  "experiment": "E01",
+  "exposure_unit_check": [
+    50.0
+  ],
+  "saturation_at_half": [
+    0.5,
+    0.5
+  ],
+  "status": "PASS",
+  "world_tape_repeat_hash_equal": true
+}

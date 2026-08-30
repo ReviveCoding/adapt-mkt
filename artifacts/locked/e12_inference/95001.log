@@ -1,0 +1,104 @@
+STDOUT
+  Cell_A Lower_A Upper_A Cell_B Lower_B Upper_B Winner
+1 geo_00   98.93  723.12 geo_01    89.4  652.07   <NA>
+
+STDERR
+
+##################################
+##### Pairwise  Comparisons #####
+##################################
+
+##################################
+#####     Cell 1 Results    #####
+##################################
+
+GeoLift Results Summary
+
+##################################
+#####     Test Statistics    #####
+##################################
+
+* Average ATT: 8.452
+* Percent Lift: 18%
+* Incremental Y: 101
+* P-value: 0
+* 95% Confidence Interval: (98.929, 723.119)
+
+##################################
+#####   Balance Statistics   #####
+##################################
+
+* L2 Imbalance: 8.1
+* Scaled L2 Imbalance: 0.8904
+* Percent improvement from naive model: 10.96%
+* Average Estimated Bias: NA
+
+##################################
+#####     Model Weights      #####
+##################################
+
+* Prognostic Function: NONE
+
+* Model Weights:
+ * geo_16: 0.2375
+ * geo_22: 0.1693
+ * geo_05: 0.1557
+ * geo_11: 0.1481
+ * geo_23: 0.1393
+ * geo_03: 0.0572
+ * geo_18: 0.0433
+ * geo_14: 0.0172
+ * geo_29: 0.0164
+ * geo_12: 0.013
+ * geo_07: 0.0029
+
+
+
+##################################
+#####     Cell 2 Results    #####
+##################################
+
+GeoLift Results Summary
+
+##################################
+#####     Test Statistics    #####
+##################################
+
+* Average ATT: 7.637
+* Percent Lift: 14.3%
+* Incremental Y: 92
+* P-value: 0
+* 95% Confidence Interval: (89.398, 652.072)
+
+##################################
+#####   Balance Statistics   #####
+##################################
+
+* L2 Imbalance: 8.455
+* Scaled L2 Imbalance: 0.9129
+* Percent improvement from naive model: 8.71%
+* Average Estimated Bias: NA
+
+##################################
+#####     Model Weights      #####
+##################################
+
+* Prognostic Function: NONE
+
+* Model Weights:
+ * geo_20: 0.2095
+ * geo_04: 0.1952
+ * geo_15: 0.1767
+ * geo_29: 0.1097
+ * geo_09: 0.1037
+ * geo_06: 0.0727
+ * geo_08: 0.0661
+ * geo_10: 0.0395
+ * geo_12: 0.0119
+ * geo_28: 0.011
+ * geo_23: 0.0039
+
+
+
+Error: could not identify two GeoLift cell summaries
+Execution halted

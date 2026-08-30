@@ -1,0 +1,40 @@
+{
+  "config": {
+    "channels": 4,
+    "geographies": 8,
+    "horizon_budget": 128000.0,
+    "observation_noise": 3.0,
+    "outcome_delay": 0,
+    "period_cap": 8000.0,
+    "periods": 16,
+    "process_noise": 0.025,
+    "structural_break_probability": 0.25,
+    "value_per_kpi": 100.0
+  },
+  "development_strongest_baseline": "C5_certainty_equivalent_mpc",
+  "experiments": [
+    "E01",
+    "E02A",
+    "E02B",
+    "E04",
+    "E05",
+    "E07",
+    "E08",
+    "E09"
+  ],
+  "planner": {
+    "churn_weight": 0.0005,
+    "dynamic_transition": true,
+    "horizon": 4,
+    "learning_rate": 0.08,
+    "posterior_scenarios": true,
+    "risk_alpha": 0.2,
+    "risk_weight": 0.15,
+    "scenarios": 16,
+    "spend_penalty_per_dollar": 0.0,
+    "steps": 30,
+    "value_per_kpi": 100.0
+  },
+  "resume_runtime_seconds": 367.01139276009053,
+  "status": "PASS"
+}

@@ -1,0 +1,36 @@
+{
+  "inputs": [
+    "artifacts/development/E02B.json",
+    "artifacts/development/E03.json"
+  ],
+  "protocol_status": "DEVELOPMENT_ONLY",
+  "sequential": {
+    "calculated_minimum_paired_worlds_for_90_percent_power": 4,
+    "development_standardized_paired_effect_absolute": 3.1783177917107164,
+    "selected_locked_worlds": 16,
+    "selection_reason": "16 distinct paired worlds exceeds the development effect-based requirement and supports stability summaries without treating periods or cells as independent."
+  },
+  "uplift": {
+    "calculations": {
+      "conversion": {
+        "approximate_balanced_total_for_90_percent_power": 25377,
+        "approximate_randomized_ratio_total_for_90_percent_power": 34800,
+        "cohens_h": 0.04168594886245067,
+        "development_control_rate": 0.0013250298131707962,
+        "development_treated_rate": 0.0032742091253857206
+      },
+      "visit": {
+        "approximate_balanced_total_for_90_percent_power": 22690,
+        "approximate_randomized_ratio_total_for_90_percent_power": 41133,
+        "cohens_h": 0.04308943898103024,
+        "development_control_rate": 0.038425864581953094,
+        "development_treated_rate": 0.047134478128754154
+      }
+    },
+    "resampling_unit": "individual randomized row",
+    "selected_locked_test_rows": 500000,
+    "selected_training_rows": 500000,
+    "selected_validation_rows": 200000,
+    "selection_reason": "The locked test choice exceeds the larger development-rate power requirement, retains roughly 75,000 randomized controls, and fits the observed memory budget."
+  }
+}

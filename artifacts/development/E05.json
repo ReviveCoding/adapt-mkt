@@ -1,0 +1,14 @@
+{
+  "adequate_excitation": {
+    "condition_number": 1.0,
+    "dimension": 4,
+    "rank": 4
+  },
+  "collinear_allocation": {
+    "condition_number": "infinite",
+    "dimension": 4,
+    "rank": 1
+  },
+  "experiment": "E05",
+  "qualification": "PASS"
+}

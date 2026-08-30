@@ -1,0 +1,10 @@
+{
+  "calibration_error": 0.018750000000000044,
+  "experiment": "E04",
+  "interval_coverage": 0.96875,
+  "interval_width": 21.302999296688768,
+  "mae": 4.439955348200153,
+  "pinball_loss": 2.2199776741000763,
+  "rmse": 5.421788485708761,
+  "split": "development seed worlds"
+}

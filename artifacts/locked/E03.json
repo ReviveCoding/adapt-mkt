@@ -1,0 +1,18 @@
+{
+  "experiment": "E03",
+  "outcome_artifacts": {
+    "conversion": "54b4f5ea57d7739cd5ef37321014d5d7d0b00d42fe37199dbf43ff2341995f3d",
+    "visit": "426c7a0a75e6b1c355df1579e6a25231a69b39c8cf051ea1097bcb73977a9504"
+  },
+  "primary_models": {
+    "conversion": "honest_transformed_outcome_forest",
+    "visit": "s_learner"
+  },
+  "propensity_training": 0.850242,
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED",
+  "runtime_seconds": 247.25330053991638,
+  "source_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+  "split_receipt_sha256": "dc65a6eb893b4f57e4d1c59834c66cc14d37b984206b281673b3fb8bb6dc19c9",
+  "status": "PASS"
+}

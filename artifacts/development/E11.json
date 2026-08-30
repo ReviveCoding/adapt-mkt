@@ -1,0 +1,138 @@
+{
+  "experiment": "E11",
+  "protocol_status": "DEVELOPMENT_ONLY",
+  "status": "PASS",
+  "actual_meta_geolift": true,
+  "versions": {
+    "R": "R version 4.4.3 (2025-02-28)",
+    "GeoLift": "2.7.5",
+    "augsynth": "0.2.0",
+    "MarketMatching": "1.2.1",
+    "CausalImpact": "1.3.0",
+    "bsts": "0.9.10",
+    "Boom": "0.9.15"
+  },
+  "remote_commits": {
+    "GeoLift": "db34ea4299ff0e28515ebac502b78c076c93c905",
+    "augsynth": "7a90ea48877fae7925a72cb50bc03a315bc7c042",
+    "MarketMatching": "85cdb5bbd2c21062fdf5247d321cf1493b841e69"
+  },
+  "official_data": {
+    "pre_rows": 3600,
+    "test_rows": 4200,
+    "multi_test_rows": 4200,
+    "locations": 40,
+    "pretreatment_periods": 90
+  },
+  "market_selection": {
+    "class": ["GeoLiftMarketSelection", "list"],
+    "names": ["BestMarkets", "PowerCurves", "parameters"],
+    "best_markets": [
+      {
+        "ID": 1,
+        "location": "chicago, portland",
+        "duration": 10,
+        "EffectSize": 0.1,
+        "Power": 1,
+        "AvgScaledL2Imbalance": 0.1682310032532452,
+        "Investment": 5819.5,
+        "AvgATT": 300.94009588633526,
+        "Average_MDE": 0.1037801443339534,
+        "ProportionTotal_Y": 0.03306537043498415,
+        "abs_lift_in_zero": 0.004,
+        "Holdout": 0.9669346295650159,
+        "rank": 1
+      },
+      {
+        "ID": 2,
+        "location": "atlanta, chicago",
+        "duration": 10,
+        "EffectSize": 0.1,
+        "Power": 1,
+        "AvgScaledL2Imbalance": 0.4547537651036985,
+        "Investment": 7317.1000000000004,
+        "AvgATT": 337.62085852550661,
+        "Average_MDE": 0.09157597666959651,
+        "ProportionTotal_Y": 0.04195216975630156,
+        "abs_lift_in_zero": 0.008,
+        "Holdout": 0.9580478302436984,
+        "rank": 2
+      },
+      {
+        "ID": 3,
+        "location": "chicago, cincinnati",
+        "duration": 10,
+        "EffectSize": 0.1,
+        "Power": 1,
+        "AvgScaledL2Imbalance": 0.1806790041598003,
+        "Investment": 5969.7000000000007,
+        "AvgATT": 204.50305754608416,
+        "Average_MDE": 0.06642228655815798,
+        "ProportionTotal_Y": 0.03418832056289843,
+        "abs_lift_in_zero": 0.034,
+        "Holdout": 0.9658116794371016,
+        "rank": 3
+      }
+    ]
+  },
+  "power": {
+    "class": ["GeoLiftPower", "data.frame"],
+    "names": ["location", "pvalue", "duration", "EffectSize", "treatment_start", "Investment", "cpic", "ScaledL2Imbalance", "att_estimator", "detected_lift", "power"],
+    "rows": [
+      {
+        "location": "chicago, portland",
+        "pvalue": 0,
+        "duration": 10,
+        "EffectSize": -0.1,
+        "treatment_start": 81,
+        "Investment": -5819.5,
+        "cpic": 1,
+        "ScaledL2Imbalance": 0.1682310032532452,
+        "att_estimator": -281.00990411366513,
+        "detected_lift": -0.09690715463585645,
+        "power": 1
+      },
+      {
+        "location": "chicago, portland",
+        "pvalue": 0.64,
+        "duration": 10,
+        "EffectSize": 0,
+        "treatment_start": 81,
+        "Investment": 0,
+        "cpic": 1,
+        "ScaledL2Imbalance": 0.1682310032532452,
+        "att_estimator": 9.965095886334893,
+        "detected_lift": 0.003436494849048391,
+        "power": 0
+      },
+      {
+        "location": "chicago, portland",
+        "pvalue": 0,
+        "duration": 10,
+        "EffectSize": 0.1,
+        "treatment_start": 81,
+        "Investment": 5819.5,
+        "cpic": 1,
+        "ScaledL2Imbalance": 0.1682310032532452,
+        "att_estimator": 300.94009588633526,
+        "detected_lift": 0.1037801443339534,
+        "power": 1
+      }
+    ]
+  },
+  "single_cell": {
+    "class": ["GeoLift", "list"],
+    "names": ["results", "inference", "data", "y_obs", "y_hat", "ATT", "ATT_se", "TreatmentStart", "TreatmentEnd", "test_id", "incremental", "Y_id", "summary", "ConfidenceIntervals", "lower_bound", "upper_bound", "df_weights", "stat_test"],
+    "printed_summary": []
+  },
+  "multi_cell": {
+    "class": ["GeoLiftMultiCell", "list"],
+    "names": ["results", "pairwise_comparisons", "Winner"],
+    "printed_summary": []
+  },
+  "python_exchange": {
+    "format": "JSON",
+    "inference_input_contains_truth": false,
+    "output_path": "artifacts/development/E11.json"
+  }
+}

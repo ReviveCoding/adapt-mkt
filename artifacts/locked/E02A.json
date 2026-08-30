@@ -1,0 +1,49 @@
+{
+  "experiment": "E02A",
+  "label": "allocator isolation; not closed loop",
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "protocol_status": "LOCKED",
+  "rows": [
+    {
+      "policy": "C0_equal",
+      "spend": 30000.000000000007,
+      "truth_evaluated_one_step_value": 7867.130612728596
+    },
+    {
+      "policy": "C1_trailing_efficiency",
+      "spend": 30000.000000000153,
+      "truth_evaluated_one_step_value": 7867.130612728604
+    },
+    {
+      "policy": "C2_myopic_greedy",
+      "spend": 30000.00000000006,
+      "truth_evaluated_one_step_value": 928.4576199140699
+    },
+    {
+      "policy": "C3_linucb",
+      "spend": 29999.999999999935,
+      "truth_evaluated_one_step_value": 1683.6940970061676
+    },
+    {
+      "policy": "C4_thompson",
+      "spend": 30000.00000000003,
+      "truth_evaluated_one_step_value": 218.47456844490648
+    },
+    {
+      "policy": "C5_certainty_equivalent_mpc",
+      "spend": 30000.000000000004,
+      "truth_evaluated_one_step_value": 7887.118604812549
+    },
+    {
+      "policy": "C6_risk_neutral_stochastic_mpc",
+      "spend": 30000.0,
+      "truth_evaluated_one_step_value": 7869.872364307183
+    },
+    {
+      "policy": "BSSA",
+      "spend": 30000.000000000004,
+      "truth_evaluated_one_step_value": 7882.857573399116
+    }
+  ],
+  "world_seed": 10001
+}

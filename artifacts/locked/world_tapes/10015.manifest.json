@@ -1,0 +1,23 @@
+{
+  "array_hashes": {
+    "availability": "b5a638a9da79c6174f1fbfb34093cfb80a50a535e38342c566bfde148ddc49a7",
+    "baseline_shocks": "052b9cbf8fa290c286a56d6b1f84a48132b4840c53ff2a20a62ef9ac62b4406f",
+    "channel_shocks": "884a926bca10a04f30b7170fe2561dd855728a75f9258082ee68f963d3afddef",
+    "controls": "42d065de2c0524cdf4256674400c0e624a1c4546e98a2ead2190fdaf1d6ab33b",
+    "costs": "bdf93231bcd58d32fed4b2cb5e590e179d72a158b8fcd25e048b0a5b858b3396",
+    "geo_shocks": "90486fa97e9ae551aa664fcac521b23608b2d805bbd47973ad60febc9b47a91d",
+    "latent_effectiveness": "5c681e95b0835ecca7a986957441fb7576dad5ac76513524fcf427f2a79c7369",
+    "missingness": "3682a51de46d50ff32f0af6aa051b91289d1a9d172dbf2075e1c5f698a6777b5",
+    "observation_noise": "173b6f658b3e27caa8e454ad2300d6eb1d3d467b3473d6afbad61568df14d4f4",
+    "process_noise": "28f79b8df7944775a5cefd764b3327bb40780d32f5d384337b2a8e5ffe10e9e4"
+  },
+  "manifest_sha256": "c7ca55830e8c56f4ecae039f6452da0607b4bf99386f3befbe4dbaa916672392",
+  "seed": 10015,
+  "shape": [
+    52,
+    30,
+    4
+  ],
+  "structural_break_period": 31,
+  "version": "world-tape-v1"
+}

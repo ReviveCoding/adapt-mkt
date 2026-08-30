@@ -1,0 +1,1244 @@
+{
+  "experiment": "E03",
+  "locked_test_accessed": false,
+  "outcomes": {
+    "conversion": {
+      "control_rate": 0.0013250298131707962,
+      "models": [
+        {
+          "auuc": 0.0008947231836662168,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0026693834752063534,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0023661552780538616,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.0018841262364578427,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.003389784021263757,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0002435165258472551,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.0019658813158632852,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0016245397984377004,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.001593621203246891,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.002602934216753431,
+              "predicted_uplift": 0.0015385761163757927
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.0011332833245631386,
+              "predicted_uplift": 0.0015385761163757927
+            }
+          ],
+          "estimator": "difference_in_means",
+          "policy_values": [
+            {
+              "doubly_robust": 0.003260090908646514,
+              "ipw": 0.00327621561741344,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.003260090908646514,
+              "ipw": 0.00327621561741344,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.003260090908646514,
+              "ipw": 0.00327621561741344,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 6.723809058260897e-05
+        },
+        {
+          "auuc": 0.0011641182223937803,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0008755234107346785,
+              "predicted_uplift": -0.00022753146828667604
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0016362786348761104,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.00045430587809438573,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.003084954912197437,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0016501650165016502,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.0011761938367442955,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0009396288466055908,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -6.322326520728284e-05,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.0007797525920485357,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.009698868722256428,
+              "predicted_uplift": 0.0017890932228199696
+            }
+          ],
+          "estimator": "s_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.003424155585459308,
+              "ipw": 0.003295241469450493,
+              "realized_fraction": 0.97872,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.003424155585459308,
+              "ipw": 0.003295241469450493,
+              "realized_fraction": 0.97872,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.003424155585459308,
+              "ipw": 0.003295241469450493,
+              "realized_fraction": 0.97872,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0003366331293101724
+        },
+        {
+          "auuc": 0.0009661277008911741,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.007211936999171041,
+              "predicted_uplift": -0.00963228719940515
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": -0.0001123295113376471
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.00023435669088352472,
+              "predicted_uplift": -0.0001123295113376471
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.00023685457129322596,
+              "predicted_uplift": -0.0001123295113376471
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": -0.0001123295113376471
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.00023380874444704232,
+              "predicted_uplift": -0.00011116540581711911
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.00047449584816132857,
+              "predicted_uplift": -4.621038031698854e-05
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.0004692632566870014,
+              "predicted_uplift": 3.878652086287345e-05
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.0021236432279377066,
+              "predicted_uplift": 0.0005661978800236278
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.008323872231975773,
+              "predicted_uplift": 0.01704633751961103
+            }
+          ],
+          "estimator": "t_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.0022526887734402997,
+              "ipw": 0.0021826290634452596,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.0025088751848964235,
+              "ipw": 0.002441897925254956,
+              "realized_fraction": 0.30074,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.002626234214412849,
+              "ipw": 0.002559747407895728,
+              "realized_fraction": 0.91758,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.00013864260780756626
+        },
+        {
+          "auuc": 0.0014242364281000905,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0019047619047619048,
+              "predicted_uplift": -0.0006291048811631376
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.00028986128537024527
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.00029684791649450614
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.00023446658851113716,
+              "predicted_uplift": 0.0002970431508671229
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.00029925862682715507
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.0003163481341662924
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0002358490566037736,
+              "predicted_uplift": 0.00037877955923585997
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.00046959380136182204,
+              "predicted_uplift": 0.0005310069509928662
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.001177856301531213,
+              "predicted_uplift": 0.0014580040903287316
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.01474490824763057,
+              "predicted_uplift": 0.012899238216595927
+            }
+          ],
+          "estimator": "x_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.002832123203289432,
+              "ipw": 0.002875527376434818,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.003009490378637987,
+              "ipw": 0.0030405166521318976,
+              "realized_fraction": 0.3,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.0030343241918276446,
+              "ipw": 0.003064086548660052,
+              "realized_fraction": 0.50004,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0005967513350164826
+        },
+        {
+          "auuc": 0.0013943450148752453,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0019441147220172596,
+              "predicted_uplift": -0.0028471356314758397
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": -6.452526012129416e-05
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": -2.3095090592013605e-05
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.0004693733865289838,
+              "predicted_uplift": 8.768247629629185e-06
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 3.929145347992289e-05
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.00023923444976076556,
+              "predicted_uplift": 7.34670645471787e-05
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.00023342670401493932,
+              "predicted_uplift": 0.00011881175826385028
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.0007097232079489,
+              "predicted_uplift": 0.0002618649767454043
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.0014144271570014145,
+              "predicted_uplift": 0.0011915481409662113
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.013505719205229548,
+              "predicted_uplift": 0.013160979638010172
+            }
+          ],
+          "estimator": "dr_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.0026977336064632584,
+              "ipw": 0.002762505162976031,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.002919084092154551,
+              "ipw": 0.0029746342317294194,
+              "realized_fraction": 0.3,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.002965117188845094,
+              "ipw": 0.0030217740247857274,
+              "realized_fraction": 0.5,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0005668599217916374
+        },
+        {
+          "auuc": 0.001474277288851856,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0011962909823121674,
+              "predicted_uplift": -0.002124795673661123
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.00023668639053254438,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.0002358490566037736,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.00023408239700374532,
+              "predicted_uplift": 9.518683651847814e-07
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.0002358490566037736,
+              "predicted_uplift": 9.20740395582986e-06
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.00023679848448969926,
+              "predicted_uplift": 5.6949622242166064e-05
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.0004722550177095632,
+              "predicted_uplift": 0.00032701126715419394
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": -0.0005969331940489214,
+              "predicted_uplift": 0.0014159271737175332
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.01652442492912167,
+              "predicted_uplift": 0.016015550171184226
+            }
+          ],
+          "estimator": "honest_transformed_outcome_forest",
+          "policy_values": [
+            {
+              "doubly_robust": 0.0030009825319661106,
+              "ipw": 0.003045343921313882,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.0029825251551134488,
+              "ipw": 0.003031145338458813,
+              "realized_fraction": 0.30014,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.0030332499067573467,
+              "ipw": 0.003078285131515121,
+              "realized_fraction": 0.51232,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0006467921957682482
+        },
+        {
+          "auuc": 0.0016232777415457567,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": -0.0012738853503184713,
+              "predicted_uplift": 0.00023341286371723983
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.0003088738055434078
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.0,
+              "predicted_uplift": 0.0003696751469746232
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.00023369946249123628,
+              "predicted_uplift": 0.00043734952928498386
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.00023792529145848205,
+              "predicted_uplift": 0.000491914666473167
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.000236630383341221,
+              "predicted_uplift": 0.0005524399174028076
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0004730368968779565,
+              "predicted_uplift": 0.0006631842619623057
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.0007087172218284905,
+              "predicted_uplift": 0.0009308616989641451
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.0016482222745467388,
+              "predicted_uplift": 0.0015650305000832305
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.015389840538960479,
+              "predicted_uplift": 0.021535437745740637
+            }
+          ],
+          "estimator": "noncausal_response_model",
+          "policy_values": [
+            {
+              "doubly_robust": 0.003028062539599733,
+              "ipw": 0.003054715234986967,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.0032624743325265966,
+              "ipw": 0.003290414200268509,
+              "realized_fraction": 0.3,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.003335334677600963,
+              "ipw": 0.0033611238898529723,
+              "realized_fraction": 0.5,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0007957926484621486
+        }
+      ],
+      "treatment_rate": 0.0032742091253857206
+    },
+    "visit": {
+      "control_rate": 0.038425864581953094,
+      "models": [
+        {
+          "auuc": 0.0040959926108450565,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0218508373083163,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.010178141649618229,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.007550873282515233,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.013205072583017917,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": -0.005655778656359231,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.006563789718315505,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0091225419161765,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": 0.003232757329998767,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.00820196372645772,
+              "predicted_uplift": 0.010253231787467343
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.013173330148695234,
+              "predicted_uplift": 0.010253231787467343
+            }
+          ],
+          "estimator": "difference_in_means",
+          "policy_values": [
+            {
+              "doubly_robust": 0.04663834154105027,
+              "ipw": 0.04716336295283664,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04663834154105027,
+              "ipw": 0.04716336295283664,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.04663834154105027,
+              "ipw": 0.04716336295283664,
+              "realized_fraction": 1.0,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0003989249033004297
+        },
+        {
+          "auuc": 0.008309549418716311,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": -0.012212950408545961,
+              "predicted_uplift": -0.003947936131940963
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": -0.005237197794085333,
+              "predicted_uplift": -0.0002139757335253604
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.0022467151395714154,
+              "predicted_uplift": -3.1197284756378993e-06
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": -0.00022507900533294133,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": -0.00014461748674755273,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.00017666691791304225,
+              "predicted_uplift": 0.0
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": -0.0010000078003728579,
+              "predicted_uplift": 5.3743489233905304e-05
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.005588207900941663,
+              "predicted_uplift": 0.0004351346309426715
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.010807864685781599,
+              "predicted_uplift": 0.0037004221994848424
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.0833730228360865,
+              "predicted_uplift": 0.055182050773052084
+            }
+          ],
+          "estimator": "s_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.04690764853969537,
+              "ipw": 0.0489856088274675,
+              "realized_fraction": 0.10002,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04761700342921302,
+              "ipw": 0.04913726164381911,
+              "realized_fraction": 0.30464,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.04764396308405289,
+              "ipw": 0.04913697841912823,
+              "realized_fraction": 0.79146,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.004612481711171682
+        },
+        {
+          "auuc": 0.005531807411195699,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.015198813387864524,
+              "predicted_uplift": -0.041958692842987755
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.006047764471742786,
+              "predicted_uplift": -0.002731432630616037
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": 0.0005917207400132031,
+              "predicted_uplift": -0.0006123889150415866
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.0009514747859181732,
+              "predicted_uplift": 6.341726271226054e-05
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0004697040864255519,
+              "predicted_uplift": 0.00018764069336830219
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": -0.002939389995227558,
+              "predicted_uplift": 0.0002995236162150323
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": -0.001823067301464881,
+              "predicted_uplift": 0.001035061010924648
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.00428801143469716,
+              "predicted_uplift": 0.003198306272513492
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.00825852463123411,
+              "predicted_uplift": 0.014014025146857222
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.0500916220380114,
+              "predicted_uplift": 0.10469935491697684
+            }
+          ],
+          "estimator": "t_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.04363700020444943,
+              "ipw": 0.04554951442822984,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04436615057280936,
+              "ipw": 0.04608907302615943,
+              "realized_fraction": 0.30004,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.04388887060491868,
+              "ipw": 0.04558416743601334,
+              "realized_fraction": 0.5018,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.001834739703651072
+        },
+        {
+          "auuc": 0.00726413184094556,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": -0.002011560471636517,
+              "predicted_uplift": -0.01222472711461172
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.003592572494745731,
+              "predicted_uplift": -0.002664312180859056
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.004351481914739598,
+              "predicted_uplift": -0.000519452016327363
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": 0.0014241633040588653,
+              "predicted_uplift": 0.00011960377405506027
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0023596035865974517,
+              "predicted_uplift": 0.0005285057619837676
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": -0.0002973620983269007,
+              "predicted_uplift": 0.0008193419915225903
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": -0.004805481808878276,
+              "predicted_uplift": 0.0016125811280211853
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.011642218872759527,
+              "predicted_uplift": 0.004544300528776373
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.01143975108827406,
+              "predicted_uplift": 0.01410195796289987
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.07780532030856954,
+              "predicted_uplift": 0.06857147064131952
+            }
+          ],
+          "estimator": "x_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.04613525274883843,
+              "ipw": 0.047642691174744456,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.046977586976906203,
+              "ipw": 0.04777531813905904,
+              "realized_fraction": 0.30004,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.04664637372752361,
+              "ipw": 0.04725621396605788,
+              "realized_fraction": 0.5,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0035670641334009335
+        },
+        {
+          "auuc": 0.007245646176002799,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": -0.0070610940650984305,
+              "predicted_uplift": -0.031743273837562015
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0033947708311516042,
+              "predicted_uplift": -0.005728609196012382
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.004742649837502835,
+              "predicted_uplift": -0.0007262254151751356
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": -0.0006101427218267997,
+              "predicted_uplift": 4.2493028644026734e-05
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": 0.0011767474699929394,
+              "predicted_uplift": 0.0001893149705720651
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": 0.0021352166913710196,
+              "predicted_uplift": 0.0005000199537959191
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": -0.001739649440334343,
+              "predicted_uplift": 0.0013779746853547817
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.0002225270094431478,
+              "predicted_uplift": 0.004230418151938915
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.022214425014891757,
+              "predicted_uplift": 0.01567517445754111
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.056578073089701,
+              "predicted_uplift": 0.09403212344222432
+            }
+          ],
+          "estimator": "dr_learner",
+          "policy_values": [
+            {
+              "doubly_robust": 0.043893695290698934,
+              "ipw": 0.045875232159823774,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04580284216534579,
+              "ipw": 0.0482961216602055,
+              "realized_fraction": 0.30004,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.045991323564853547,
+              "ipw": 0.0483617208559171,
+              "realized_fraction": 0.50026,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.003548578468458171
+        },
+        {
+          "auuc": 0.006566886898445635,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.007421940917047384,
+              "predicted_uplift": -0.034618328062494194
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.009647058823529411,
+              "predicted_uplift": -0.006140896351816359
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.006475282102062283,
+              "predicted_uplift": -0.0014858824892981647
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": -0.0030889721937061845,
+              "predicted_uplift": -0.0001375381414347935
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": -0.0006274509803921568,
+              "predicted_uplift": 0.0001016584168358397
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": -0.0005208672236905235,
+              "predicted_uplift": 0.0004160593813396094
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": 0.0015957791641109265,
+              "predicted_uplift": 0.0011040798116428927
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.002518024941317089,
+              "predicted_uplift": 0.00330515873834163
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": -0.003855550465719955,
+              "predicted_uplift": 0.014746154907252415
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.07532092320824715,
+              "predicted_uplift": 0.11875639193744406
+            }
+          ],
+          "estimator": "honest_transformed_outcome_forest",
+          "policy_values": [
+            {
+              "doubly_robust": 0.0458432582229036,
+              "ipw": 0.047351047552115284,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04476172208003787,
+              "ipw": 0.0470747478605417,
+              "realized_fraction": 0.30002,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.044916608769200686,
+              "ipw": 0.0471829428048185,
+              "realized_fraction": 0.50006,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0028698191909010086
+        },
+        {
+          "auuc": 0.006986173408488372,
+          "calibration": [
+            {
+              "bin": 0,
+              "count": 5000,
+              "observed_uplift": 0.0021321961620469083,
+              "predicted_uplift": 0.004771688000031645
+            },
+            {
+              "bin": 1,
+              "count": 5000,
+              "observed_uplift": 0.0007032348804500703,
+              "predicted_uplift": 0.005830575156304986
+            },
+            {
+              "bin": 2,
+              "count": 5000,
+              "observed_uplift": -0.00352571801118622,
+              "predicted_uplift": 0.006774125261511653
+            },
+            {
+              "bin": 3,
+              "count": 5000,
+              "observed_uplift": -0.0006619730288839496,
+              "predicted_uplift": 0.0077892090822570025
+            },
+            {
+              "bin": 4,
+              "count": 5000,
+              "observed_uplift": -0.0019251780430812413,
+              "predicted_uplift": 0.008955567371472717
+            },
+            {
+              "bin": 5,
+              "count": 5000,
+              "observed_uplift": -0.0013594226792196335,
+              "predicted_uplift": 0.010609952283091844
+            },
+            {
+              "bin": 6,
+              "count": 5000,
+              "observed_uplift": -0.0009207546028276795,
+              "predicted_uplift": 0.013359158348850906
+            },
+            {
+              "bin": 7,
+              "count": 5000,
+              "observed_uplift": -0.0076580775128536616,
+              "predicted_uplift": 0.019190710071474312
+            },
+            {
+              "bin": 8,
+              "count": 5000,
+              "observed_uplift": 0.01713518606774766,
+              "predicted_uplift": 0.04475885010287166
+            },
+            {
+              "bin": 9,
+              "count": 5000,
+              "observed_uplift": 0.06094186884490321,
+              "predicted_uplift": 0.33526451681405306
+            }
+          ],
+          "estimator": "noncausal_response_model",
+          "policy_values": [
+            {
+              "doubly_robust": 0.04555855526660995,
+              "ipw": 0.04713069251788932,
+              "realized_fraction": 0.1,
+              "target_fraction": 0.1
+            },
+            {
+              "doubly_robust": 0.04731156252837778,
+              "ipw": 0.047711430740929706,
+              "realized_fraction": 0.3,
+              "target_fraction": 0.3
+            },
+            {
+              "doubly_robust": 0.047069752931166484,
+              "ipw": 0.04747033805708441,
+              "realized_fraction": 0.5,
+              "target_fraction": 0.5
+            }
+          ],
+          "qini": 0.0032891057009437445
+        }
+      ],
+      "treatment_rate": 0.047134478128754154
+    }
+  },
+  "propensity_training": 0.84854,
+  "protocol_status": "DEVELOPMENT_ONLY",
+  "runtime_seconds": 80.72821344109252,
+  "source_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+  "split_rule": "row-index SplitMix64 70/15/15",
+  "split_seed": 3101,
+  "training_rows": 100000,
+  "validation_rows": 50000
+}

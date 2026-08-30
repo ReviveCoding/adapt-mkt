@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-08-30T09:00:53.287302-04:00",
+  "gates": {
+    "Q1": true,
+    "Q2": true,
+    "Q3": true,
+    "Q4": true,
+    "Q5": true,
+    "Q6": true,
+    "Q7": true
+  },
+  "input_hashes": {
+    "datasets": "7a2d6e46796ab023409043c22a3b2bb4b109cd8e822ec1954e388346087637cc",
+    "e01": "8acbb0eade8a329ef0419fbca5a28c7fcf9d20860a25a948f07b7623bfa261ad",
+    "e02": "005f7dbf7a47ab1b2bd4262881f667cbbe9ea845a7277edb9e8d2530bb5dd62a",
+    "e03": "1a1677eaf551cc1b611929eb3db537258017413c3ff28f31c30f03e7b4c61121",
+    "e04": "96cb32cc230b5f3c28a663b09b577dcade2607021dd52d44b8bff2f87d7b9673",
+    "e05": "3c8cec49c520f63f4c1964140063a593b5578306678e1aaa7a1d5b6c17b88d86",
+    "e08": "a8fe4f309bcff0f376c9bd6e0d6a69b8ed0c39820058b09aca6e2f3b626ef2fb",
+    "e09": "418d16996129535a9784ba932d26ae911c975d33ad2e3b2f209c56d77d76a748",
+    "e10": "ced4d408c6c0d1c7b2a5eaa454e141d1eb02fdc0d0bef07cee99a4dec480a9b2",
+    "e11": "3e2e5a71174ad74f1802c7fbd9f29e2dba86ad3e1f8ddfac616a45d5911b65d2",
+    "environment": "32f9ea8d6686f4bc7fe885b0ee145ec782480eba624f38c9956b1365e7e925ea",
+    "gpu": "ad90951d889c0b53ac7b95d4d712141cf522c7e19980cc407795596f2d6bec93",
+    "power": "f62ba9f1173ba327a6b25c0b74dff0a14f0788561242536e86c8e1170f3f99d8",
+    "quality": "d9185e2b037cca3302a905842a3611acca71f0e8321997d775555fc395d22e94"
+  },
+  "locked_directory_files": [],
+  "locked_uplift_test_rows": 500000,
+  "locked_world_count": 16,
+  "meridian_development_promotable": true,
+  "meridian_rule": "A fit failing R-hat/ESS remains actual executed Meridian evidence but is not promoted for comparative posterior claims.",
+  "no_locked_outcome_generated_or_accessed": true,
+  "status": "PASS",
+  "strongest_baseline": "C5_certainty_equivalent_mpc"
+}
