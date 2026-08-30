@@ -1,0 +1,15 @@
+{
+  "protocol_status": "DEVELOPMENT_ONLY_OBSERVED_INFERENCE_SEALED",
+  "protocol_identity": "22f4ac4bfe380d5e20fd21b0dcf707dd7f7c1a1a2b518000371bf75b0d64516c",
+  "seed": 2824421869,
+  "cells": {"cell_1": ["chicago"], "cell_2": ["honolulu"]},
+  "treatment_start": 91,
+  "treatment_end": 105,
+  "alpha": 0.05,
+  "model": "None",
+  "fixed_effects": true,
+  "confidence_intervals": true,
+  "method": "conformal",
+  "statistical_test": "Positive",
+  "simulations": 100
+}

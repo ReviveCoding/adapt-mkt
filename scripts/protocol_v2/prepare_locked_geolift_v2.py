@@ -40,13 +40,13 @@ def _atomic_csv(path: Path, frame: pd.DataFrame) -> None:
 def main() -> None:
     root = Path.cwd()
     manifest = json.loads(
-        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json").read_text()
+        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json").read_text()
     )
     verification = verify_v2_manifest(root, manifest)
     if not verification.valid:
         raise RuntimeError(f"protocol-v2 protected source changed: {verification}")
     sequential = json.loads(
-        (root / "artifacts/protocol_v2/locked/recovery_2/sequential_summary.json").read_text()
+        (root / "artifacts/protocol_v2/locked/recovery_3/sequential_summary.json").read_text()
     )
     if sequential["protocol_identity"] != verification.protocol_identity:
         raise RuntimeError("sequential recommendation identity mismatch")
@@ -98,7 +98,7 @@ def main() -> None:
     outcome_scale = 3.0
     for index in [int(value) for value in raw["seed_derivation"]["geolift_indices"]]:
         seed = derive_v2_seed(verification.protocol_identity, "locked:geolift:replication", index)
-        directory = root / "artifacts/protocol_v2/locked/recovery_2/geolift" / str(seed)
+        directory = root / "artifacts/protocol_v2/locked/recovery_3/geolift" / str(seed)
         observed_path = directory / "observed.csv"
         spec_path = directory / "spec.json"
         truth_path = directory / "hidden_truth.json"

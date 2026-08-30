@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0.0",
+  "protocol_status": "DEVELOPMENT_ONLY_OBSERVED_INFERENCE_SEALED",
+  "protocol_identity": "22f4ac4bfe380d5e20fd21b0dcf707dd7f7c1a1a2b518000371bf75b0d64516c",
+  "actual_meta_geolift": true,
+  "package_name": "GeoLift",
+  "package_version": "2.7.5",
+  "package_commit": "db34ea4299ff0e28515ebac502b78c076c93c905",
+  "inference_input_path": "artifacts/protocol_v2/development/geolift_observed.csv",
+  "inference_input_sha256": "815e6c7a21277e78293d763a7d3d34e7a8914164ee1a83be02b0b696d362d13c",
+  "truth_input_received": false,
+  "cells": [
+    {
+      "cell_id": "cell_1",
+      "treated_locations": [
+        "chicago"
+      ],
+      "treatment_start": 91,
+      "treatment_end": 105,
+      "lift_percentage": 10.5,
+      "incremental_y": 4680.6538051310636,
+      "att": 312.04358700873797,
+      "p_value": 0.07000000000000001,
+      "confidence_level": 0.95,
+      "confidence_interval_lower": 1173.2958870452569,
+      "confidence_interval_upper": 34795.554550074761,
+      "statistical_test_type": "Positive",
+      "significance_status": "not_significant",
+      "prognostic_function": "none",
+      "warnings": [],
+      "fallback_status": "r_seed_uint32_to_int31"
+    },
+    {
+      "cell_id": "cell_2",
+      "treated_locations": [
+        "honolulu"
+      ],
+      "treatment_start": 91,
+      "treatment_end": 105,
+      "lift_percentage": -19,
+      "incremental_y": -8173.150691172028,
+      "att": -544.87671274480192,
+      "p_value": 0.12,
+      "confidence_level": 0.95,
+      "confidence_interval_lower": -2356.5061577890447,
+      "confidence_interval_upper": 123494.53010995219,
+      "statistical_test_type": "Positive",
+      "significance_status": "not_significant",
+      "prognostic_function": "none",
+      "warnings": [],
+      "fallback_status": "r_seed_uint32_to_int31"
+    }
+  ],
+  "warnings": [
+    "R RNG seed normalized to 676938222"
+  ],
+  "fallback_status": "r_seed_uint32_to_int31"
+}

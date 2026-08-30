@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-08-30T17:03:11.945467-04:00",
+  "event": "PROTOCOL_V2_LOCKED_EVALUATION_STARTED",
+  "freeze_commit": "23550b32bd5349bc971fec8a729507c21ac7d745",
+  "freeze_manifest_sha256": "c81b8c818bff66524229968dcbb63dd777c62d788fe118fd358ad3788d9b3336",
+  "freeze_tag": "protocol-freeze-v2-recovery-2",
+  "prior_locked_artifacts": [],
+  "protected_hashes_verified": true,
+  "protocol_identity": "d13a31e8ddc3546315e095236afb652ebafbb27f8849b176255a41bf22d36025"
+}

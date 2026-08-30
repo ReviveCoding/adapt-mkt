@@ -14,11 +14,11 @@ from adapt_mkt.protocol_v2.freeze import verify_v2_manifest
 
 def main() -> None:
     root = Path.cwd()
-    output = root / "artifacts/protocol_v2/locked/recovery_2/locked_start_receipt.json"
+    output = root / "artifacts/protocol_v2/locked/recovery_3/locked_start_receipt.json"
     if output.exists():
         print(output.read_text(encoding="utf-8"))
         return
-    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json"
+    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     verification = verify_v2_manifest(root, manifest)
     if not verification.valid:
@@ -27,13 +27,13 @@ def main() -> None:
         ["git", "rev-parse", "HEAD"], check=True, capture_output=True, text=True
     ).stdout.strip()
     tag = subprocess.run(
-        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-2"],
+        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-3"],
         check=True,
         capture_output=True,
         text=True,
     ).stdout.strip()
     if head != tag:
-        raise RuntimeError("HEAD is not the protocol-freeze-v2-recovery-2 tag target")
+        raise RuntimeError("HEAD is not the protocol-freeze-v2-recovery-3 tag target")
     prior = [
         str(path.relative_to(root))
         for path in output.parent.rglob("*")
@@ -46,7 +46,7 @@ def main() -> None:
         "created_at": datetime.now(ZoneInfo("America/New_York")).isoformat(),
         "protocol_identity": verification.protocol_identity,
         "freeze_commit": head,
-        "freeze_tag": "protocol-freeze-v2-recovery-2",
+        "freeze_tag": "protocol-freeze-v2-recovery-3",
         "freeze_manifest_sha256": sha256_file(manifest_path),
         "protected_hashes_verified": True,
         "prior_locked_artifacts": [],

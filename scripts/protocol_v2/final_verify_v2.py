@@ -12,10 +12,10 @@ from adapt_mkt.protocol_v2.freeze import verify_v2_manifest
 
 def main() -> None:
     root = Path.cwd()
-    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json"
+    manifest_path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     verification = verify_v2_manifest(root, manifest)
-    locked = root / "artifacts/protocol_v2/locked/recovery_2"
+    locked = root / "artifacts/protocol_v2/locked/recovery_3"
     sequential_path = locked / "sequential_summary.json"
     meridian_path = locked / "meridian_posterior_receipt.json"
     geolift_path = locked / "geolift_e12_summary.json"
@@ -32,7 +32,7 @@ def main() -> None:
         text=True,
     ).stdout.strip()
     v2_tag = subprocess.run(
-        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-2"],
+        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-3"],
         check=True,
         capture_output=True,
         text=True,
@@ -43,6 +43,13 @@ def main() -> None:
         capture_output=True,
         text=True,
     ).stdout.strip()
+    v2_recovery_2_tag = subprocess.run(
+        ["git", "rev-list", "-n", "1", "protocol-freeze-v2-recovery-2"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    recovery_2_failure = root / "artifacts/protocol_v2/locked/recovery_2/TERMINAL_FAILURE.json"
     attempt_1_unit = (
         root
         / "artifacts/protocol_v2/locked/units/sequential/fixed"
@@ -71,6 +78,9 @@ def main() -> None:
         "v2_attempt_1_unit_preserved": attempt_1_unit.is_file()
         and sha256_file(attempt_1_unit)
         == "a28cd4b2709ae510927c1ccccf13afb3f751702aff6afe01072d1d9dda5cbf8a",
+        "v2_recovery_2_tag_preserved": v2_recovery_2_tag
+        == "23550b32bd5349bc971fec8a729507c21ac7d745",
+        "v2_recovery_2_failure_preserved": recovery_2_failure.is_file(),
         "locked_identity_consistent": all(
             artifact.get("protocol_identity") == verification.protocol_identity
             for artifact in artifacts

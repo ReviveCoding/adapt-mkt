@@ -18,9 +18,9 @@ from adapt_mkt.protocol_v2.seeds import derive_v2_seed
 
 def main() -> None:
     root = Path.cwd()
-    final = root / "artifacts/protocol_v2/locked/recovery_2/geolift_e12_summary.json"
+    final = root / "artifacts/protocol_v2/locked/recovery_3/geolift_e12_summary.json"
     manifest = json.loads(
-        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json").read_text()
+        (root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json").read_text()
     )
     verification = verify_v2_manifest(root, manifest)
     if not verification.valid:
@@ -40,7 +40,7 @@ def main() -> None:
     rows: list[dict[str, object]] = []
     for index in [int(value) for value in raw["seed_derivation"]["geolift_indices"]]:
         seed = derive_v2_seed(verification.protocol_identity, "locked:geolift:replication", index)
-        directory = root / "artifacts/protocol_v2/locked/recovery_2/geolift" / str(seed)
+        directory = root / "artifacts/protocol_v2/locked/recovery_3/geolift" / str(seed)
         observed = directory / "observed.csv"
         spec = directory / "spec.json"
         truth_path = directory / "hidden_truth.json"

@@ -1,0 +1,39 @@
+{
+  "all_feasible": true,
+  "bssa_promoted": false,
+  "covariance_fallback_count": 0,
+  "maximum_covariance_relative_correction": 2.3083557637265378e-15,
+  "negative_and_null_findings_preserved": true,
+  "primary_contrast": {
+    "ci_lower": -313.5910762904666,
+    "ci_upper": -55.847948398195605,
+    "estimate": -200.20953327455936,
+    "n_worlds": 16,
+    "one_sided_p": 0.9943607513215122,
+    "standardized_effect": -0.7218570795242321
+  },
+  "protocol_identity": "d13a31e8ddc3546315e095236afb652ebafbb27f8849b176255a41bf22d36025",
+  "protocol_status": "LOCKED",
+  "schema_version": 2,
+  "seed_namespace": "locked:sequential:world",
+  "selected_policy": "C5_certainty_equivalent_mpc",
+  "unit_count": 96,
+  "world_seeds": [
+    3787131542,
+    2322534047,
+    2580720484,
+    3057291921,
+    2294689057,
+    1268938924,
+    4204149883,
+    3405030147,
+    404402995,
+    1845187339,
+    1384436536,
+    1300587768,
+    1354043501,
+    1575561534,
+    1199414820,
+    4126073570
+  ]
+}

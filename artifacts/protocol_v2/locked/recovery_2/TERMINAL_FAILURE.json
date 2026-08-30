@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "status": "TERMINAL_FAILURE",
+  "protocol_identity": "d13a31e8ddc3546315e095236afb652ebafbb27f8849b176255a41bf22d36025",
+  "freeze_commit": "23550b32bd5349bc971fec8a729507c21ac7d745",
+  "freeze_tag": "protocol-freeze-v2-recovery-2",
+  "failure_stage": "first locked GeoLift R inference before inference publication",
+  "failing_replication_seed": 2824421869,
+  "exception": "set.seed(as.integer(spec$seed)): supplied seed is not a valid integer",
+  "mechanism": "The protocol-v2 SHA-256 seed is uint32, but R set.seed accepts a signed 32-bit integer; coercion of 2824421869 produced NA.",
+  "inference_artifact_published": false,
+  "truth_accessed_by_scorer": false,
+  "sequential_summary_sha256": "a26af7a6d602800531dbc4786b36fe2c6c263b2638bb07d054e67ff5e59f6103",
+  "meridian_receipt_sha256": "24c09b5a6b824ff7c570163f601e861426c5fa14b3e8a7871e33ef8f12558f9a",
+  "locked_start_sha256": "0589f69d338a09965d99cdde0b10bc64272bdd8bc7dadc37ab191f7b675f3a57",
+  "r_failure_log_sha256": "d28c837531215603638e26a78c4be994cf58addd50a3d3c9db3d72d1d536de2f",
+  "preservation_rule": "Do not modify, delete, move, overwrite, rerun, or combine this identity's evidence with another identity."
+}

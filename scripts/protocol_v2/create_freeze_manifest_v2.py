@@ -23,7 +23,7 @@ def main() -> None:
     qualification = json.loads(qualification_path.read_text(encoding="utf-8"))
     if (
         qualification["status"] != "PASS"
-        or not qualification["no_recovery_2_locked_outcome_generated_or_accessed"]
+        or not qualification["no_recovery_3_locked_outcome_generated_or_accessed"]
     ):
         raise RuntimeError("v2 freeze requires passing development gates and no locked outcome")
     metadata = {
@@ -35,10 +35,10 @@ def main() -> None:
         "dependency_lock_sha256": sha256_file(root / "uv.lock"),
         "git_branch": _git("branch", "--show-current"),
         "git_parent": _git("rev-parse", "HEAD"),
-        "freeze_tag": "protocol-freeze-v2-recovery-2",
+        "freeze_tag": "protocol-freeze-v2-recovery-3",
     }
     manifest = create_v2_manifest(root, metadata)
-    path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_2.json"
+    path = root / "artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json"
     digest = atomic_write_json(path, manifest)
     print(
         json.dumps(

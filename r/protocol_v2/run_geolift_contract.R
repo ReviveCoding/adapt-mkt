@@ -12,7 +12,18 @@ spec <- jsonlite::read_json(spec_path, simplifyVector = TRUE)
 required <- c("location", "time", "Y")
 if (!all(required %in% names(observed))) stop("observed panel lacks location, time, or Y")
 if (!all(is.finite(observed$Y))) stop("observed outcome contains non-finite values")
-set.seed(as.integer(spec$seed))
+raw_seed <- as.numeric(spec$seed)
+if (!is.finite(raw_seed) || raw_seed < 0 || raw_seed > 4294967295) {
+  stop("spec seed must be a finite uint32 value")
+}
+r_seed <- if (raw_seed <= .Machine$integer.max && raw_seed >= 1) {
+  as.integer(raw_seed)
+} else {
+  reduced <- raw_seed %% .Machine$integer.max
+  as.integer(if (reduced == 0) 1 else reduced)
+}
+seed_fallback <- if (r_seed == raw_seed) "none" else "r_seed_uint32_to_int31"
+set.seed(r_seed)
 
 warnings_seen <- character()
 result <- withCallingHandlers(
@@ -66,7 +77,7 @@ cells <- lapply(seq_along(result$results), function(index) {
     significance_status = if (p_value <= as.numeric(spec$alpha)) "significant" else "not_significant",
     prognostic_function = as.character(cell$summary$progfunc),
     warnings = character(),
-    fallback_status = "none"
+    fallback_status = seed_fallback
   )
 })
 receipt <- list(
@@ -81,8 +92,11 @@ receipt <- list(
   inference_input_sha256 = input_sha,
   truth_input_received = FALSE,
   cells = cells,
-  warnings = unique(warnings_seen),
-  fallback_status = "none"
+  warnings = unname(as.list(unique(c(
+    warnings_seen,
+    if (seed_fallback == "none") character() else paste("R RNG seed normalized to", r_seed)
+  )))),
+  fallback_status = seed_fallback
 )
 
 atomic_publish <- function(path, writer) {

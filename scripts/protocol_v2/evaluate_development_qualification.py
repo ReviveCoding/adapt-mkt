@@ -31,6 +31,8 @@ def main() -> None:
         "meridian_null_probe": development / "meridian_runtime_probe.json",
         "geolift": development / "geolift_inference.json",
         "geolift_roundtrip": development / "geolift_roundtrip_receipt.json",
+        "geolift_high_seed": development / "geolift_high_seed_inference.json",
+        "geolift_high_seed_roundtrip": development / "geolift_high_seed_receipt.json",
     }
     missing = [str(path.relative_to(root)) for path in paths.values() if not path.is_file()]
     if missing:
@@ -41,6 +43,7 @@ def main() -> None:
     null_probe = _load(paths["meridian_null_probe"])
     geolift = validate_geolift_artifact(paths["geolift"])
     geolift_roundtrip = _load(paths["geolift_roundtrip"])
+    geolift_high_seed = validate_geolift_artifact(paths["geolift_high_seed"])
     config = yaml.safe_load((root / "configs/protocol_v2/development.yaml").read_text())
 
     v1_tag = _git("rev-list", "-n", "1", "protocol-freeze-v1").stdout.strip()
@@ -55,7 +58,7 @@ def main() -> None:
     )
     recovery_locked_files = [
         path
-        for path in (root / "artifacts/protocol_v2/locked/recovery_2").rglob("*")
+        for path in (root / "artifacts/protocol_v2/locked/recovery_3").rglob("*")
         if path.is_file() and path.name != ".gitkeep"
     ]
     meridian_decision = meridian["diagnostic_decision"]
@@ -82,16 +85,18 @@ def main() -> None:
         "Q6_geolift_contract": geolift.truth_input_received is False
         and geolift.protocol_identity == config["development_identity"]
         and geolift_roundtrip["observed_inference_sealed_before_truth"] is True
-        and geolift_roundtrip["truth_accessed"] is False,
-        "Q7_recovery_locked_namespace_empty": not recovery_locked_files,
+        and geolift_roundtrip["truth_accessed"] is False
+        and geolift_high_seed.fallback_status == "r_seed_uint32_to_int31"
+        and isinstance(geolift_high_seed.warnings, list),
+        "Q7_recovery_3_locked_namespace_empty": not recovery_locked_files,
     }
     payload = {
         "schema_version": 2,
         "status": "PASS" if all(gates.values()) else "FAIL",
         "gates": gates,
-        "no_recovery_2_locked_outcome_generated_or_accessed": not recovery_locked_files,
-        "recovery_2_locked_files": [str(path.relative_to(root)) for path in recovery_locked_files],
-        "attempt_1_terminal_failure_preserved": True,
+        "no_recovery_3_locked_outcome_generated_or_accessed": not recovery_locked_files,
+        "recovery_3_locked_files": [str(path.relative_to(root)) for path in recovery_locked_files],
+        "prior_terminal_failures_preserved": ["attempt_1", "recovery_2"],
         "v1_freeze_tag_commit": v1_tag,
         "v1_evidence_commit": "5e4f1531228449a2b686fe94c2359e9d9c28b756",
         "meridian_promotable": bool(meridian_decision["promotable"]),
