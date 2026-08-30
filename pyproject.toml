@@ -30,7 +30,9 @@ dependencies = [
 [project.optional-dependencies]
 gpu = [
   "google-meridian[and-cuda,schema]>=1.7,<1.8",
-  "jax[cuda13]>=0.7,<1",
+  # Meridian's TensorFlow CUDA extra is CUDA 12; keep JAX on the same runtime
+  # family so the two frameworks cannot overwrite the shared cuDNN namespace.
+  "jax[cuda12]>=0.7,<1",
 ]
 dev = [
   "coverage[toml]>=7.10,<8",

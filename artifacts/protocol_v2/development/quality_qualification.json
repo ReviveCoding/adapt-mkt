@@ -1,0 +1,69 @@
+{
+  "commands": [
+    {
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "returncode": 0,
+      "seconds": 0.2215163221117109,
+      "stderr_tail": "",
+      "stdout_tail": "104 files already formatted\n"
+    },
+    {
+      "command": [
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "returncode": 0,
+      "seconds": 0.20256903604604304,
+      "stderr_tail": "",
+      "stdout_tail": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "mypy",
+        "src"
+      ],
+      "returncode": 0,
+      "seconds": 13.069641109090298,
+      "stderr_tail": "",
+      "stdout_tail": "Success: no issues found in 45 source files\n"
+    },
+    {
+      "command": [
+        "pytest",
+        "-q"
+      ],
+      "returncode": 0,
+      "seconds": 108.25792465801351,
+      "stderr_tail": "",
+      "stdout_tail": "........................................................................ [ 97%]\n..                                                                       [100%]\n=============================== warnings summary ===============================\ntests/integration/test_meridian_loader.py::test_official_meridian_schema_auto_detection\n  /mnt/c/Users/bjw-0/Downloads/adapt-mkt/.venv/lib/python3.12/site-packages/tensorflow_probability/python/internal/backend/jax/ops.py:684: DeprecationWarning: jax.core.pytype_aval_mappings is deprecated.\n    jax.core.pytype_aval_mappings[onp.ndarray])\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n74 passed, 1 warning in 104.23s (0:01:44)\n"
+    }
+  ],
+  "coverage_scope": {
+    "covariance_property_and_adversarial": true,
+    "integration": true,
+    "parser": true,
+    "replay": true,
+    "resume_write_once": true,
+    "scientific": true,
+    "unit": true
+  },
+  "gpu": {
+    "backend": "gpu",
+    "devices": [
+      "cuda:0"
+    ],
+    "synchronized_matrix_value": 1024.0
+  },
+  "schema_version": 2,
+  "status": "PASS"
+}

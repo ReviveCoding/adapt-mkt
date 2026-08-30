@@ -1,0 +1,31 @@
+{
+  "gates": {
+    "Q1_v1_immutable": true,
+    "Q2_software_and_gpu": true,
+    "Q3_covariance_pipeline": true,
+    "Q4_fresh_bssa_mechanism": true,
+    "Q5_meridian_orchestration": true,
+    "Q6_geolift_contract": true,
+    "Q7_locked_namespace_empty": true
+  },
+  "input_hashes": {
+    "bssa": "4f729c4273baabcb77075cfad10d30fce1cc8d69b86b180846255d059de7edf3",
+    "geolift": "2eb942b17ef5df9d4d7e0cef1be387454e7c2d973646cd4c789527f5f8138137",
+    "geolift_roundtrip": "73378a5ff7de31cef10da220ffcf48d7e2aed1960c87dca461f431b31b200b6f",
+    "meridian": "4e175f93547ed745ffb851edc879e26a375e6b55b58bafe1e657def1de85aea3",
+    "meridian_inference": "9ca0352e586a573bf5bb4c9192ac24f7c0af0aa027d3c37fc61a9e64f21e2590",
+    "meridian_null_probe": "89cecf393cd6ddb3331d916888667edc22ccc2c33a32f30fdb2087472583878c",
+    "quality": "5301104c62799961680b730adf6501ea55f5057473df7217903b54d4d867e681"
+  },
+  "locked_files": [],
+  "meridian_nonpromotion_reasons": [
+    "r_hat_threshold_failed"
+  ],
+  "meridian_promotable": false,
+  "no_v2_locked_outcome_generated_or_accessed": true,
+  "schema_version": 2,
+  "status": "PASS",
+  "strongest_baseline": "C5_certainty_equivalent_mpc",
+  "v1_evidence_commit": "5e4f1531228449a2b686fe94c2359e9d9c28b756",
+  "v1_freeze_tag_commit": "9c6063ab8a321f3cea305303d1915a7bd896db96"
+}

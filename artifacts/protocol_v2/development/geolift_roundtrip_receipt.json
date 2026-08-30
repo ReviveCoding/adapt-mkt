@@ -1,0 +1,18 @@
+{
+  "cell_count": 2,
+  "fallback_status": "none",
+  "inference_path": "artifacts/protocol_v2/development/geolift_inference.json",
+  "inference_sha256": "2eb942b17ef5df9d4d7e0cef1be387454e7c2d973646cd4c789527f5f8138137",
+  "input_path": "artifacts/protocol_v2/development/geolift_observed.csv",
+  "input_sha256": "815e6c7a21277e78293d763a7d3d34e7a8914164ee1a83be02b0b696d362d13c",
+  "observed_inference_sealed_before_truth": true,
+  "protocol_identity": "22f4ac4bfe380d5e20fd21b0dcf707dd7f7c1a1a2b518000371bf75b0d64516c",
+  "protocol_status": "DEVELOPMENT_ONLY_OBSERVED_INFERENCE_SEALED",
+  "python_schema": "adapt_mkt.protocol_v2.geolift_schema.GeoLiftInferenceContract",
+  "schema_version": 2,
+  "status": "PASS",
+  "structured_r_object_path": "artifacts/protocol_v2/development/geolift_inference.rds",
+  "structured_r_object_sha256": "6665b9757db1e5ee1b3bf45b7f20b4eaacacacb2ef2aefbadabdcb1e6f140efc",
+  "truth_accessed": false,
+  "warnings": []
+}

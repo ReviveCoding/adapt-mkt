@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cache
 from typing import Any
 
 import numpy as np
 from numpy.typing import NDArray
 
+from adapt_mkt.protocol_v2.covariance import (
+    CovarianceConfig,
+    sample_multivariate_normal,
+)
 from adapt_mkt.simulator.constraints import ActionConstraints, project_bounded_simplex
 
 FloatArray = NDArray[np.float64]
@@ -27,6 +31,7 @@ class PlannerConfig:
     spend_penalty_per_dollar: float = 0.0
     dynamic_transition: bool = True
     posterior_scenarios: bool = True
+    covariance_config: CovarianceConfig = field(default_factory=CovarianceConfig)
 
 
 @dataclass(frozen=True)
@@ -38,6 +43,9 @@ class PlanResult:
     churn: float
     iterations: int
     converged: bool
+    projection_loss: float
+    covariance_diagnostics: dict[str, object] | None
+    optimization_seed: int
 
 
 @cache
@@ -133,9 +141,16 @@ def optimize_plan(
     horizon = config.horizon
     mean_flat = np.asarray(posterior_mean, dtype=np.float64).reshape(-1)
     covariance = np.asarray(posterior_covariance, dtype=np.float64)
+    covariance_diagnostics: dict[str, object] | None = None
     if config.posterior_scenarios:
-        rng = np.random.default_rng(seed)
-        draws = rng.multivariate_normal(mean_flat, covariance, size=config.scenarios)
+        draws, diagnostics = sample_multivariate_normal(
+            mean_flat,
+            covariance,
+            size=config.scenarios,
+            seed=seed,
+            config=config.covariance_config,
+        )
+        covariance_diagnostics = diagnostics.to_dict()
     else:
         draws = np.repeat(mean_flat[None, :], config.scenarios, axis=0)
     draws = np.clip(draws, 0.001, None).reshape(config.scenarios, *shape)
@@ -218,6 +233,7 @@ def optimize_plan(
             float(period_targets[period]),
             equality=constraints.equality,
         )
+    projection_loss = float(np.linalg.norm(projected - raw_plan))
     expected, cvar, churn = best_aux
     return PlanResult(
         plan=projected,
@@ -227,4 +243,7 @@ def optimize_plan(
         churn=churn,
         iterations=config.steps,
         converged=np.isfinite(best_loss),
+        projection_loss=projection_loss,
+        covariance_diagnostics=covariance_diagnostics,
+        optimization_seed=seed,
     )

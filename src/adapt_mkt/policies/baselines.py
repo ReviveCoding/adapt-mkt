@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import numpy as np
 
-from adapt_mkt.optimization.planner import PlannerConfig, optimize_plan
+from adapt_mkt.optimization.planner import PlannerConfig, PlanResult, optimize_plan
 from adapt_mkt.policies.base import FloatArray, Policy
 from adapt_mkt.simulator.constraints import project_bounded_simplex
 from adapt_mkt.simulator.schema import ObservableState, StepObservation
@@ -144,6 +144,7 @@ class _MPCPolicy(Policy):
         self.planner_config = planner_config
         self.decay = decay
         self.saturation_half = saturation_half
+        self.plan_history: list[PlanResult] = []
 
     def _action(self, state: ObservableState, rng: np.random.Generator) -> FloatArray:
         seed = int(rng.integers(0, np.iinfo(np.uint32).max, dtype=np.uint32))
@@ -160,7 +161,11 @@ class _MPCPolicy(Policy):
             self.planner_config,
             seed,
         )
+        self.plan_history.append(result)
         return np.asarray(result.plan[0], dtype=np.float64)
+
+    def reset(self) -> None:
+        self.plan_history.clear()
 
 
 class CertaintyEquivalentMPC(_MPCPolicy):

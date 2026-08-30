@@ -1,0 +1,46 @@
+schema_version: 2
+protocol_family: ADAPT-MKT-protocol-v2
+development_identity: 22f4ac4bfe380d5e20fd21b0dcf707dd7f7c1a1a2b518000371bf75b0d64516c
+parent_protocol_identity: 5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd
+seed_derivation:
+  algorithm: sha256-first-uint32
+  material: "adapt-mkt-v2:{identity}:{namespace}:{index}"
+  development_identity_source: "sha256('ADAPT-MKT|protocol-v2-recovery|v1:' + parent_protocol_identity)"
+  locked_identity_source: artifacts/protocol_v2/freeze/freeze_manifest_v2.json protocol_identity
+  development_indices: [0, 1, 2, 3, 4, 5, 6, 7]
+  locked_indices: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+covariance:
+  eigen_floor_relative: 1.0e-10
+  eigen_floor_absolute: 1.0e-12
+  initial_jitter_relative: 1.0e-12
+  maximum_jitter_relative: 1.0e-8
+  maximum_relative_correction: 1.0e-6
+  maximum_condition_number: 1.0e12
+  cholesky_attempts: 6
+meridian:
+  backend: jax-gpu
+  package_version: 1.7.1
+  development_time_periods: 52
+  chains: 4
+  adapt: 250
+  burnin: 250
+  keep: 250
+  max_tree_depth: 7
+  max_r_hat: 1.05
+  min_ess: 100
+geolift:
+  package_version: 2.7.5
+  package_commit: db34ea4299ff0e28515ebac502b78c076c93c905
+  schema_version: 2.0.0
+  development_replications: 1
+  confidence_level: 0.95
+bssa_decomposition:
+  fresh_worlds: 8
+  geographies: 8
+  channels: 4
+  periods: 20
+  horizons: [2, 4, 6]
+  risk_weights: [0.0, 0.075, 0.15]
+  structural_break_probabilities: [0.0, 0.25, 0.5]
+  strongest_baseline_presumption: C5_certainty_equivalent_mpc
+

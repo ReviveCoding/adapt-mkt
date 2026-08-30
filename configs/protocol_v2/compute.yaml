@@ -1,0 +1,22 @@
+schema_version: 2
+python_environment: /home/bjw-0/.venvs/adapt-mkt
+r_environment: /home/bjw-0/.micromamba/envs/adapt-mkt-r
+gpu:
+  required: true
+  device: NVIDIA GeForce RTX 4090 Laptop GPU
+  jax_backend: gpu
+  cuda_runtime_family: 12
+  precision: float32
+  covariance_diagnostics_precision: float64-cpu
+  environment:
+    XLA_PYTHON_CLIENT_PREALLOCATE: "false"
+    XLA_PYTHON_CLIENT_ALLOCATOR: platform
+    LD_LIBRARY_PATH: .venv/lib/python3.12/site-packages/nvidia/cudnn/lib
+runtime:
+  atomic_artifacts: true
+  overwrite_completed_artifacts: false
+  v1_paths_read_only: true
+  v2_development_root: artifacts/protocol_v2/development
+  v2_freeze_root: artifacts/protocol_v2/freeze
+  v2_locked_root: artifacts/protocol_v2/locked
+  v2_reports_root: artifacts/protocol_v2/reports
