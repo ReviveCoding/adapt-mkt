@@ -1,0 +1,45 @@
+{
+  "input_hashes": {
+    "compute_config": "9c18741332e36a3f7c3a32f62876fba6ff572bd6321ac7971621dbd9012c622b",
+    "gpu_preflight": "ad90951d889c0b53ac7b95d4d712141cf522c7e19980cc407795596f2d6bec93",
+    "meridian_qualification": "ced4d408c6c0d1c7b2a5eaa454e141d1eb02fdc0d0bef07cee99a4dec480a9b2"
+  },
+  "jax_matrix_benchmark": {
+    "backend": "gpu",
+    "dtype": "float32",
+    "shape": [
+      4096,
+      4096
+    ],
+    "synchronized_seconds": 2.1978603329043835
+  },
+  "meridian_sizing_benchmark": {
+    "adapt": 250,
+    "burnin": 250,
+    "chains": 4,
+    "input_periods": 52,
+    "keep": 250,
+    "max_r_hat": 1.03,
+    "min_ess_bulk": 137.0,
+    "min_ess_tail": 341.0,
+    "peak_memory_mib": 5143.0,
+    "peak_power_w": 63.76,
+    "peak_utilization_percent": 96.0,
+    "posterior_seconds": 225.62143530207686,
+    "qualified": true,
+    "runtime_seconds": 471.5447531391401
+  },
+  "protocol_status": "DEVELOPMENT_ONLY",
+  "selected_locked_compute": {
+    "jax_preallocation": false,
+    "meridian_adapt": 250,
+    "meridian_burnin": 250,
+    "meridian_chains": 4,
+    "meridian_keep": 250,
+    "meridian_max_tree_depth": 7,
+    "planner_evaluation_scenarios": 128,
+    "planner_optimization_scenarios": 16,
+    "precision": "float32"
+  },
+  "status": "PASS"
+}

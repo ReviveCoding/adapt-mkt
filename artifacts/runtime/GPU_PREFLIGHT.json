@@ -1,0 +1,26 @@
+{
+  "backend": "gpu",
+  "devices": [
+    "cuda:0"
+  ],
+  "dtype": "float32",
+  "gpu_devices": [
+    "cuda:0"
+  ],
+  "jax_version": "0.11.1",
+  "matrix_shape": [
+    4096,
+    4096
+  ],
+  "meridian_backend_environment": "jax",
+  "meridian_sampling_receipt": "artifacts/runtime/MERIDIAN_JAX_SMOKE.json",
+  "meridian_sampling_status": "PASS",
+  "meridian_version": "1.7.1",
+  "nvidia_smi_after_compute": "NVIDIA GeForce RTX 4090 Laptop GPU, 610.62, 16376, 4108, 2",
+  "python": "3.12.14",
+  "qualification_status": "PASS",
+  "schema_version": 1,
+  "status": "PASS",
+  "synchronized_result": 4096.0,
+  "synchronized_seconds": 2.1978603329043835
+}

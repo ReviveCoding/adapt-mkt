@@ -1,0 +1,57 @@
+# ADAPT-MKT
+
+ADAPT-MKT is a reproducible research system for posterior-aware, risk-sensitive, receding-horizon marketing allocation. Its proposed BSSA policy is stochastic model-predictive control; it is not an exact POMDP solver or Bayes-adaptive optimum.
+
+The project separates four evidence domains:
+
+- randomized individual-level uplift on Criteo v2.1;
+- semi-synthetic dynamic geo-by-channel allocation;
+- actual Google Meridian fitting and budget optimization on its official sample;
+- actual Meta GeoLift inference on separately generated semi-synthetic panels.
+
+These domains are not interchangeable. In particular, Criteo is not presented as direct validation of a sequential geo controller, and no offline result is described as production revenue impact.
+
+## Reproducible environment
+
+Python is locked by `uv.lock` for CPython 3.12. GPU work uses Meridian's JAX backend on WSL2 with `XLA_PYTHON_CLIENT_PREALLOCATE=false`. GeoLift runs through an isolated R 4.4 environment and a file-based Python/R subprocess boundary. Raw datasets are intentionally ignored; `data/manifests/datasets.json` records their exact identities and reproducible source URLs.
+
+```bash
+uv sync --extra gpu --extra dev --frozen
+uv run adapt-mkt --help
+uv run adapt-mkt quality
+```
+
+The Makefile exposes formatting, linting, typing, testing, development, uplift, Meridian, and final verification tasks. GitHub Actions runs the CPU quality gate. GPU and R experiments remain explicit local pipeline stages because hosted CI does not provide the qualified hardware/environment.
+
+## Protocol lifecycle
+
+Development artifacts live under `artifacts/development/`. Q1-Q7 must pass before `configs/locked_protocol.yaml` is hashed into `artifacts/freeze/freeze_manifest.json`, committed, and annotated with `protocol-freeze-v1`. A locked-start receipt is then written before held-out outcomes are accessed. Every heavy locked seed-policy unit is checkpointed atomically and valid units are never rerun.
+
+Primary and secondary analyses, sample sizes, seed lists, multiplicity, promotion, retry, and GeoLift truth-boundary rules are declared in `docs/STATISTICAL_ANALYSIS_PLAN.md`. `RUN_STATE.json` and `WORKLOG.md` provide resumable operational state.
+
+## Key commands
+
+```bash
+adapt-mkt development-sequential
+adapt-mkt development-uplift
+adapt-mkt development-meridian
+adapt-mkt development-geolift
+adapt-mkt prefreeze-audit
+adapt-mkt create-freeze
+adapt-mkt start-locked
+adapt-mkt locked-uplift
+adapt-mkt locked-sequential
+adapt-mkt locked-meridian
+adapt-mkt freeze-recommendation
+adapt-mkt prepare-geolift-e12
+adapt-mkt geolift-e12
+adapt-mkt seal-results
+adapt-mkt reports
+adapt-mkt verify
+```
+
+Do not run locked commands without the verified freeze tag. Each command independently verifies the protected manifest and protocol identity.
+
+## Outputs and claims
+
+Final results are generated from sealed JSON artifacts into `FINAL_TECHNICAL_REPORT.md`, `RESUME_EVIDENCE.md`, `CODEX_FINAL_SUMMARY.md`, and `artifacts/reports/claim_ledger.csv`. The claim ledger is authoritative for allowed wording and prohibited overstatement. Negative and null results are retained.

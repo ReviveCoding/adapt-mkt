@@ -1,0 +1,210 @@
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
+$root = "C:\Users\bjw-0\Downloads\adapt-mkt"
+$promptPath = Join-Path $root "MASTER_PROMPT.md"
+
+# ------------------------------------------------------------
+# 1. Required tools
+# ------------------------------------------------------------
+
+foreach ($tool in @("git", "codex", "nvidia-smi", "wsl.exe")) {
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
+        throw "Required command was not found: $tool"
+    }
+}
+
+Write-Host ""
+Write-Host "Git:"
+git --version
+
+Write-Host ""
+Write-Host "Codex:"
+codex --version
+
+# ------------------------------------------------------------
+# 2. Codex authentication
+# ------------------------------------------------------------
+
+Write-Host ""
+Write-Host "Checking Codex authentication..."
+
+codex login status
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Codex login is required."
+    codex login
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Codex login failed."
+    }
+
+    codex login status
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Codex authentication could not be verified."
+    }
+}
+
+# ------------------------------------------------------------
+# 3. Windows GPU preflight
+# ------------------------------------------------------------
+
+Write-Host ""
+Write-Host "Windows NVIDIA GPU:"
+
+& nvidia-smi `
+    --query-gpu=name,driver_version,memory.total `
+    --format=csv,noheader
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Windows nvidia-smi failed. Fix the NVIDIA driver before continuing."
+}
+
+# ------------------------------------------------------------
+# 4. WSL2 preflight
+# ------------------------------------------------------------
+
+Write-Host ""
+Write-Host "WSL status:"
+
+& wsl.exe --status
+
+if ($LASTEXITCODE -ne 0) {
+    throw "WSL2 is not ready. Install or repair WSL2 before continuing."
+}
+
+Write-Host ""
+Write-Host "Installed WSL distributions:"
+
+& wsl.exe --list --verbose
+
+if ($LASTEXITCODE -ne 0) {
+    throw "No usable WSL distribution was found."
+}
+
+Write-Host ""
+Write-Host "NVIDIA GPU inside the default WSL distribution:"
+
+& wsl.exe --exec bash -lc `
+    'nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader'
+
+if ($LASTEXITCODE -ne 0) {
+    throw @"
+The NVIDIA GPU is not accessible inside WSL2.
+
+Do not continue with CPU-only JAX execution.
+Verify the NVIDIA Windows driver, WSL2 version, and default Linux distribution.
+"@
+}
+
+# ------------------------------------------------------------
+# 5. Repository directory
+# ------------------------------------------------------------
+
+if (Test-Path $root) {
+    if (-not (Test-Path $root -PathType Container)) {
+        throw "A file already occupies the repository path: $root"
+    }
+
+    $existingItems = @(Get-ChildItem -Force -Path $root)
+
+    if (
+        $existingItems.Count -gt 0 -and
+        -not (Test-Path (Join-Path $root ".git"))
+    ) {
+        throw @"
+The target directory exists, is not empty, and is not a Git repository:
+
+$root
+
+Execution stopped to protect the existing files.
+"@
+    }
+}
+else {
+    Write-Host ""
+    Write-Host "Creating repository:"
+    Write-Host $root
+
+    New-Item -ItemType Directory -Path $root | Out-Null
+}
+
+if (-not (Test-Path (Join-Path $root ".git"))) {
+    Write-Host ""
+    Write-Host "Initializing Git repository..."
+
+    git -C $root init
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "git init failed."
+    }
+}
+
+# ------------------------------------------------------------
+# 6. Save the Master Prompt from clipboard
+# ------------------------------------------------------------
+
+$masterPrompt = Get-Clipboard -Raw
+
+if ([string]::IsNullOrWhiteSpace($masterPrompt)) {
+    throw "The clipboard is empty. Copy the complete Master Prompt and run again."
+}
+
+if ($masterPrompt.Length -lt 5000) {
+    throw @"
+The clipboard content appears too short to be the complete Master Prompt.
+Copy the complete prompt and run again.
+"@
+}
+
+if (Test-Path $promptPath) {
+    $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+    $backupPath = Join-Path $root "MASTER_PROMPT.backup-$timestamp.md"
+
+    Copy-Item -LiteralPath $promptPath -Destination $backupPath
+
+    Write-Host ""
+    Write-Host "Existing Master Prompt backed up to:"
+    Write-Host $backupPath
+}
+
+$utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+
+[System.IO.File]::WriteAllText(
+    $promptPath,
+    $masterPrompt,
+    $utf8NoBom
+)
+
+Write-Host ""
+Write-Host "Master Prompt saved:"
+Write-Host $promptPath
+
+# ------------------------------------------------------------
+# 7. Launch interactive Codex with Auto-review
+# ------------------------------------------------------------
+
+Set-Location $root
+
+Write-Host ""
+Write-Host "Repository:"
+Write-Host $root
+Write-Host ""
+Write-Host "WSL repository path:"
+Write-Host "/mnt/c/Users/bjw-0/Downloads/adapt-mkt"
+Write-Host ""
+Write-Host "Launching interactive Codex..."
+Write-Host "Auto-review: enabled"
+Write-Host "Workspace writes: enabled"
+Write-Host "Shell network: enabled"
+Write-Host "Live web search: enabled"
+Write-Host ""
+
+& codex `
+    --search `
+    -C $root `
+    --sandbox workspace-write `
+    --ask-for-approval on-request `
+    -c 'approvals_reviewer="auto_review"' `
+    -c 'sandbox_workspace_write.network_access=true'

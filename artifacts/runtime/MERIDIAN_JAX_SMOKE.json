@@ -1,0 +1,59 @@
+{
+  "backend": "gpu",
+  "detected_paid_channels": [
+    "Channel0",
+    "Channel1",
+    "Channel2",
+    "Channel3",
+    "Channel4"
+  ],
+  "elapsed_seconds": 13.227727342862636,
+  "gpu_devices": [
+    "cuda:0"
+  ],
+  "input_geographies": 40,
+  "input_periods": 156,
+  "meridian_version": "1.7.1",
+  "nvidia_smi_after_sampling": "NVIDIA GeForce RTX 4090 Laptop GPU, 388, 0",
+  "prior_dimensions": {
+    "chain": 1,
+    "control_variable": 2,
+    "draw": 2,
+    "geo": 40,
+    "knots": 156,
+    "media_channel": 5,
+    "non_media_channel": 1,
+    "organic_media_channel": 1,
+    "time": 156
+  },
+  "prior_variables": [
+    "alpha_m",
+    "alpha_om",
+    "beta_gm",
+    "beta_gom",
+    "beta_m",
+    "beta_om",
+    "contribution_n",
+    "contribution_om",
+    "ec_m",
+    "ec_om",
+    "eta_m",
+    "eta_om",
+    "gamma_c",
+    "gamma_gc",
+    "gamma_gn",
+    "gamma_n",
+    "knot_values",
+    "mu_t",
+    "roi_m",
+    "sigma",
+    "slope_m",
+    "slope_om",
+    "tau_g",
+    "xi_c",
+    "xi_n"
+  ],
+  "sample_call": "Meridian.sample_prior(n_draws=2, seed=73001)",
+  "schema_version": 1,
+  "status": "PASS"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "retrieved_at": "2026-08-30T07:36:00-04:00",
+  "datasets": [
+    {
+      "id": "criteo-uplift-v2.1-unbiased",
+      "publisher": "Criteo AI Lab",
+      "canonical_page": "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+      "requested_url": "https://go.criteo.net/criteo-research-uplift-v2.1.csv.gz",
+      "resolved_url": "https://criteostorage.blob.core.windows.net/criteo-research-datasets/criteo-uplift-v2.1.csv.gz",
+      "official_organization_checksum_reference": "https://huggingface.co/datasets/criteo/criteo-uplift/commit/82811785048bb633de2d55c02bab4e57066e6423",
+      "local_path": "data/raw/criteo-uplift-v2.1.csv.gz",
+      "compressed_bytes": 311422618,
+      "compressed_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+      "uncompressed_bytes": 3248115221,
+      "uncompressed_sha256": "e4d7c710ca1f38e523309d0f8a0745d1b53e7392d51f20d1088b6cfeaef222ef",
+      "expected_compressed_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+      "checksum_status": "PASS",
+      "format": "gzip CSV",
+      "row_count_excluding_header": 13979592,
+      "columns": ["f0", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "treatment", "conversion", "visit", "exposure"],
+      "license": "CC BY-NC-SA 4.0",
+      "license_reference": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "git_policy": "raw file and row-level derivatives are ignored and uncommitted",
+      "lineage": "official Criteo page redirect; raw gzip retained unchanged"
+    },
+    {
+      "id": "google-meridian-geo-all-channels-main-2026-08-30",
+      "publisher": "Google Meridian",
+      "canonical_page": "https://developers.google.com/meridian/notebook/meridian-getting-started",
+      "source_url": "https://raw.githubusercontent.com/google/meridian/refs/heads/main/meridian/data/simulated_data/csv/geo_all_channels.csv",
+      "local_path": "data/raw/meridian_geo_all_channels.csv",
+      "bytes": 966498,
+      "sha256": "d9ee016f7cd21f5c90b50da10a794af91a372b69f881d3caa266edd41fdafbf6",
+      "rows": 6240,
+      "geographies": 40,
+      "periods": 156,
+      "paid_media_channels": 5,
+      "paid_media_channel_names": ["Channel0", "Channel1", "Channel2", "Channel3", "Channel4"],
+      "controls": ["competitor_sales_control", "sentiment_score_control"],
+      "kpi": "conversions",
+      "population": "population",
+      "license": "Apache-2.0 repository data/code terms",
+      "license_reference": "https://github.com/google/meridian/blob/main/LICENSE",
+      "git_policy": "raw file is ignored; identity manifest is committed",
+      "lineage": "official Google Meridian main-branch simulated CSV retained unchanged"
+    }
+  ]
+}

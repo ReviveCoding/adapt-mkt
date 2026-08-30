@@ -1,0 +1,48 @@
+schema_version: 1
+selected_at: "2026-08-30T08:15:03-04:00"
+platform:
+  execution_os: Ubuntu 22.04 under WSL2
+  python: "3.12.14"
+  gpu: NVIDIA GeForce RTX 4090 Laptop GPU
+  gpu_memory_mib: 16376
+  windows_driver: "610.62"
+  wsl_driver: "610.43.02"
+  jax: "0.11.1"
+  meridian: "1.7.1"
+jax:
+  backend: gpu
+  precision: float32
+  xla_python_client_preallocate: false
+  optimization_scenarios: 16
+  evaluation_scenarios: 128
+meridian_development:
+  chains: 4
+  adapt: 250
+  burnin: 250
+  keep: 250
+  max_tree_depth: 7
+  qualified_prefix_periods: 52
+  observed_runtime_seconds: 471.5447531391401
+  observed_peak_gpu_memory_mib: 5143
+  observed_peak_gpu_utilization_percent: 96
+  observed_max_r_hat: 1.03
+  observed_min_bulk_ess: 137
+  observed_min_tail_ess: 341
+meridian_locked:
+  chains: 4
+  adapt: 250
+  burnin: 250
+  keep: 250
+  max_tree_depth: 7
+  diagnostic_thresholds:
+    max_r_hat: 1.05
+    min_bulk_ess: 100
+    min_tail_ess: 100
+telemetry:
+  gpu_sample_interval_seconds: 0.5
+  cpu_allowed_for:
+    - ingestion
+    - tests
+    - R/GeoLift
+    - reporting
+    - algorithms_without_defensible_gpu_implementation

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ADAPT-MKT, please cite this software."
+title: "ADAPT-MKT"
+type: software
+authors:
+  - family-names: "Bae"
+    given-names: "Jinwoo"
+version: 0.1.0
+date-released: 2026-08-30
+license: MIT

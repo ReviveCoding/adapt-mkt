@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ADAPT-MKT",
+  "authoritative_specification": {
+    "path": "MASTER_PROMPT.md",
+    "sha256": "9154d40798350f9d1b014586f50d54ae483bc937b47681e5c0ba87fed20ee6eb"
+  },
+  "created_at": "2026-08-30T07:07:43.3611831-04:00",
+  "updated_at": "2026-08-30T09:01:00-04:00",
+  "protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "locked_evaluation_started": false,
+  "phase_status": {
+    "phase_00": "COMPLETE",
+    "phase_01": "COMPLETE",
+    "phase_02": "COMPLETE",
+    "phase_03": "COMPLETE",
+    "phase_04": "COMPLETE",
+    "phase_05": "COMPLETE",
+    "phase_06": "COMPLETE",
+    "phase_07": "COMPLETE",
+    "phase_08": "COMPLETE",
+    "phase_09": "COMPLETE",
+    "phase_10": "COMPLETE",
+    "phase_11": "COMPLETE",
+    "phase_12": "IN_PROGRESS",
+    "phase_13": "PENDING",
+    "phase_14": "PENDING",
+    "phase_15": "PENDING",
+    "phase_16": "PENDING",
+    "phase_17": "PENDING",
+    "phase_18": "PENDING",
+    "phase_19": "PENDING",
+    "phase_20": "PENDING"
+  },
+  "completed_artifact_hashes": {},
+  "next_valid_step": "Create the immutable protocol manifest, commit, and annotate protocol-freeze-v1",
+  "failures": [],
+  "retry_eligibility": {},
+  "repository": {
+    "root_windows": "C:/Users/bjw-0/Downloads/adapt-mkt",
+    "root_wsl": "/mnt/c/Users/bjw-0/Downloads/adapt-mkt",
+    "branch": "master",
+    "initial_head": null,
+    "initial_state": "no commits; prompt files untracked"
+  }
+}

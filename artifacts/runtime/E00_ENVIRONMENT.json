@@ -1,0 +1,116 @@
+{
+  "captured_at_utc": "2026-08-30T11:47:33.350448+00:00",
+  "commands": {
+    "docker_version": {
+      "command": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Client:\n Version:           29.6.1\n API version:       1.55\n Go version:        go1.26.4\n Git commit:        8900f1d\n Built:             Fri Jun 26 11:43:32 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.80.0 (232116)\n Engine:\n  Version:          29.6.1\n  API version:      1.55 (minimum version 1.40)\n  Go version:       go1.26.4\n  Git commit:       8ec5ab3\n  Built:            Fri Jun 26 11:41:04 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.2.5\n  GitCommit:        e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc:\n  Version:          1.3.6\n  GitCommit:        v1.3.6-0-g491b69ba\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0"
+    },
+    "git_identity_email": {
+      "command": [
+        "git",
+        "config",
+        "--get",
+        "user.email"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "bjw-0907@hanmail.net"
+    },
+    "git_identity_name": {
+      "command": [
+        "git",
+        "config",
+        "--get",
+        "user.name"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Jinwoo Bae"
+    },
+    "git_status": {
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "## No commits yet on master\n?? .gitignore\n?? .pre-commit-config.yaml\n?? ADAPT-MKT_End-to-End_GPU_Master_Prompt.md\n?? CITATION.cff\n?? LICENSE\n?? MASTER_PROMPT.invalid-20260830-070514.txt\n?? MASTER_PROMPT.md\n?? README.md\n?? RUN_STATE.json\n?? WORKLOG.md\n?? artifacts/\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? r/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock"
+    },
+    "git_version": {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "git version 2.54.0.windows.1"
+    },
+    "nvidia_smi": {
+      "command": [
+        "nvidia-smi"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Sun Aug 30 07:47:34 2026       \r\n+-----------------------------------------------------------------------------------------+\r\n| NVIDIA-SMI 610.62                 KMD Version: 610.62        CUDA UMD Version: 13.3     |\r\n+-----------------------------------------+------------------------+----------------------+\r\n| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |\r\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\r\n|                                         |                        |               MIG M. |\r\n|=========================================+========================+======================|\r\n|   0  NVIDIA GeForce RTX 4090 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |\r\n| N/A   71C    P0             32W /  175W |       0MiB /  16376MiB |      0%      Default |\r\n|                                         |                        |                  N/A |\r\n+-----------------------------------------+------------------------+----------------------+\r\n\r\n+-----------------------------------------------------------------------------------------+\r\n| Processes:                                                                              |\r\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\r\n|        ID   ID                                                               Usage      |\r\n|=========================================================================================|\r\n|  No running processes found                                                             |\r\n+-----------------------------------------------------------------------------------------+"
+    },
+    "powershell_version": {
+      "command": [
+        "pwsh",
+        "-NoProfile",
+        "-Command",
+        "$PSVersionTable.PSVersion.ToString()"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7.6.5"
+    },
+    "wsl_list": {
+      "command": [
+        "wsl",
+        "--list",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "NAME              STATE           VERSION\r\n* Ubuntu-22.04      Running         2\r\n  docker-desktop    Running         2"
+    },
+    "wsl_status": {
+      "command": [
+        "wsl",
+        "--status"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "Default Distribution: Ubuntu-22.04\r\nDefault Version: 2"
+    }
+  },
+  "disk_bytes": {
+    "free": 258554593280,
+    "total": 1021821579264,
+    "used": 763266985984
+  },
+  "logical_processors": 32,
+  "official_references_checked": [
+    "https://learn.chatgpt.com/docs/developer-commands",
+    "https://learn.chatgpt.com/docs/sandboxing/auto-review",
+    "https://docs.jax.dev/en/latest/installation.html",
+    "https://developers.google.com/meridian/docs/user-guide/installing",
+    "https://developers.google.com/meridian/docs/advanced-modeling/using-jax",
+    "https://ailab.criteo.com/criteo-uplift-prediction-dataset/",
+    "https://github.com/criteo-research/large-scale-ITE-UM-benchmark",
+    "https://facebookincubator.github.io/GeoLift/docs/GettingStarted/Walkthrough/",
+    "https://facebookincubator.github.io/GeoLift/docs/GettingStarted/MultiCellWalkthrough/"
+  ],
+  "phase_0_conclusion": "Environment inspection complete; qualification gates remain in progress.",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "schema_version": 1,
+  "workspace": "C:\\Users\\bjw-0\\Downloads\\adapt-mkt"
+}
