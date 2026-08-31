@@ -37,8 +37,7 @@ jobs:
         with:
           version: "0.12.7"
           python-version: "3.12"
-          enable-cache: true
-          cache-dependency-glob: uv.lock
+          enable-cache: false
 
       - name: Verify and install the frozen development environment
         run: |
