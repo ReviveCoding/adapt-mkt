@@ -2,18 +2,121 @@ name: CI
 
 on:
   push:
+    branches:
+      - master
+      - protocol-v2-development
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONHASHSEED: "0"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
 
 jobs:
   quality:
+    name: Quality and lock
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - name: Check out the complete tagged history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.12.7"
           python-version: "3.12"
-      - run: uv sync --extra dev
-      - run: uv run ruff format --check src tests scripts
-      - run: uv run ruff check src tests scripts
-      - run: uv run mypy src
-      - run: uv run pytest -q
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Verify and install the frozen development environment
+        run: |
+          uv lock --check
+          uv sync --frozen --extra dev
+
+      - name: Ruff format
+        run: uv run --no-sync ruff format --check src tests scripts .github/ci
+
+      - name: Ruff lint
+        run: uv run --no-sync ruff check src tests scripts .github/ci
+
+      - name: Strict typing
+        run: uv run --no-sync mypy --strict src .github/ci
+
+      - name: Require a clean worktree
+        run: test -z "$(git status --porcelain --untracked-files=all)"
+
+  cpu-tests:
+    name: CPU-safe tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the complete tagged history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.12.7"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install frozen CPU test dependencies
+        run: |
+          uv lock --check
+          uv sync --frozen --extra dev
+          uv export --quiet --frozen --extra gpu --no-dev --no-emit-project --no-hashes \
+            --output-file "${RUNNER_TEMP}/uv-lock-constraints.txt"
+          uv pip install --python .venv/bin/python \
+            --constraint "${RUNNER_TEMP}/uv-lock-constraints.txt" "jax==0.11.1"
+
+      - name: Prove the environment is CPU-only
+        run: uv run --no-sync python .github/ci/assert_cpu.py
+
+      - name: Run the complete CPU-safe suite
+        run: |
+          uv run --no-sync pytest -q \
+            --ignore=tests/integration/test_criteo_data.py \
+            --ignore=tests/integration/test_meridian_loader.py
+
+      - name: Require a clean worktree
+        run: test -z "$(git status --porcelain --untracked-files=all)"
+
+  evidence:
+    name: Frozen evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the complete tagged history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Install uv and Python 3.12
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        with:
+          version: "0.12.7"
+          python-version: "3.12"
+          enable-cache: false
+
+      - name: Verify identities, tags, hashes, and immutable evidence
+        run: python .github/ci/verify_evidence.py
+
+      - name: Require a clean worktree
+        run: test -z "$(git status --porcelain --untracked-files=all)"
