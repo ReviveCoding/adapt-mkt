@@ -1,0 +1,28 @@
+{
+  "artifact_hashes": {
+    "artifacts/protocol_v2/locked/recovery_3/geolift_e12_summary.json": "075da4d3dca8ab2504d6dde6b99f2a518ba722262584990dc2c7ff51475aa6e7",
+    "artifacts/protocol_v2/locked/recovery_3/meridian_posterior_receipt.json": "7279630498f18e3ea196fb83882e296f537b2a15f7d546e12d480f4177ee5d6c",
+    "artifacts/protocol_v2/locked/recovery_3/sequential_summary.json": "8a63555d9e78f5d61a88e715bc5e68971554a572d21b1389cadc0edf8087e57f"
+  },
+  "gates": {
+    "geolift_truth_boundary": true,
+    "locked_identity_consistent": true,
+    "meridian_posterior_completed": true,
+    "negative_findings_preserved": true,
+    "protected_v2_source_valid": true,
+    "sequential_units_complete": true,
+    "v1_freeze_tag_preserved": true,
+    "v1_locked_evidence_unchanged": true,
+    "v2_attempt_1_tag_preserved": true,
+    "v2_attempt_1_unit_preserved": true,
+    "v2_freeze_tag_resolves": true,
+    "v2_recovery_2_failure_preserved": true,
+    "v2_recovery_2_tag_preserved": true
+  },
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "schema_version": 2,
+  "status": "PASS",
+  "v1_protocol_identity": "5994d1b120292d338385184039d4c3e4477b96fdd2f7fc632d93785af7892efd",
+  "v1_result": "TERMINAL_FAILURE",
+  "v2_freeze_commit": "7d0f5ccea83b6c1ce9376a87abfb764981aeb62c"
+}

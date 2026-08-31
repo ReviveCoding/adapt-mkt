@@ -1,0 +1,147 @@
+{
+  "actual_meta_geolift": true,
+  "aggregate_metrics": {
+    "coverage_rate": 0.875,
+    "incremental_y_rmse": 3.4316519831280523,
+    "sign_accuracy_rate": 1.0
+  },
+  "independent_replications": 4,
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "protocol_status": "LOCKED",
+  "rows": [
+    {
+      "cells": [
+        {
+          "cell_id": "cell_1",
+          "confidence_interval_lower": 26.46199611608469,
+          "confidence_interval_upper": 232.70099344837004,
+          "estimated_incremental_y": 32.101343699389304,
+          "estimated_lift_percentage": 5.5,
+          "point_error_incremental_y": -5.539607584756368,
+          "point_lift_error": -1.0433267596328362,
+          "sign_recovery": true,
+          "true_incremental_y": 37.64095128414567,
+          "true_lift_percentage": 6.543326759632836,
+          "truth_in_interval": true
+        },
+        {
+          "cell_id": "cell_2",
+          "confidence_interval_lower": 58.18283873321593,
+          "confidence_interval_upper": 454.99844065898526,
+          "estimated_incremental_y": 62.90683399423699,
+          "estimated_lift_percentage": 11.200000000000001,
+          "point_error_incremental_y": 4.266290142030442,
+          "point_lift_error": 0.8793739789485215,
+          "sign_recovery": true,
+          "true_incremental_y": 58.64054385220655,
+          "true_lift_percentage": 10.32062602105148,
+          "truth_in_interval": true
+        }
+      ],
+      "inference_sealed_sha256": "aede2ca91f1a2f12461bb35196955c7cbe2e984bac87d03da4d65efe037aa797",
+      "replication_seed": 1555435907,
+      "truth_sha256_revealed_after_inference": "5a1548507764df10aec54b17c1867bc4ebd22910ce208427d6d7430b84367b0b"
+    },
+    {
+      "cells": [
+        {
+          "cell_id": "cell_1",
+          "confidence_interval_lower": 53.49562461852666,
+          "confidence_interval_upper": 414.6968546158666,
+          "estimated_incremental_y": 57.79563926135211,
+          "estimated_lift_percentage": 10.2,
+          "point_error_incremental_y": 1.054883217129074,
+          "point_lift_error": 0.23556717731407417,
+          "sign_recovery": true,
+          "true_incremental_y": 56.74075604422303,
+          "true_lift_percentage": 9.964432822685925,
+          "truth_in_interval": true
+        },
+        {
+          "cell_id": "cell_2",
+          "confidence_interval_lower": 54.21011000815689,
+          "confidence_interval_upper": 422.89505614680553,
+          "estimated_incremental_y": 58.599216509807434,
+          "estimated_lift_percentage": 9.8,
+          "point_error_incremental_y": -2.079648936462668,
+          "point_lift_error": -0.3403054860976962,
+          "sign_recovery": true,
+          "true_incremental_y": 60.6788654462701,
+          "true_lift_percentage": 10.140305486097697,
+          "truth_in_interval": true
+        }
+      ],
+      "inference_sealed_sha256": "4c204a60aea7b0c7c1020c68b6a92bebf1336a9476c690a3079e336ab545c4c5",
+      "replication_seed": 955150341,
+      "truth_sha256_revealed_after_inference": "f51ce52235524d43a4913acf55ef799bd82400f793d870cc8e5e77ba91d0c001"
+    },
+    {
+      "cells": [
+        {
+          "cell_id": "cell_1",
+          "confidence_interval_lower": 40.35568858711582,
+          "confidence_interval_upper": 337.6086059096898,
+          "estimated_incremental_y": 46.20712396748149,
+          "estimated_lift_percentage": 8.3,
+          "point_error_incremental_y": 4.149555565277012,
+          "point_lift_error": 0.8129979847391997,
+          "sign_recovery": true,
+          "true_incremental_y": 42.05756840220448,
+          "true_lift_percentage": 7.487002015260801,
+          "truth_in_interval": true
+        },
+        {
+          "cell_id": "cell_2",
+          "confidence_interval_lower": 59.65120084213726,
+          "confidence_interval_upper": 459.3725895898082,
+          "estimated_incremental_y": 64.40978880341913,
+          "estimated_lift_percentage": 10.100000000000001,
+          "point_error_incremental_y": -1.509379159943876,
+          "point_lift_error": -0.25775423899765926,
+          "sign_recovery": true,
+          "true_incremental_y": 65.91916796336301,
+          "true_lift_percentage": 10.35775423899766,
+          "truth_in_interval": true
+        }
+      ],
+      "inference_sealed_sha256": "5fc5077cdba5b4efcea09d5db7d1ab4229629673ef9037a6759be45773aff411",
+      "replication_seed": 2980527303,
+      "truth_sha256_revealed_after_inference": "7b61c6baae34e91c7beb70662178acd68c526bac27408349933d5acdca5dc78e"
+    },
+    {
+      "cells": [
+        {
+          "cell_id": "cell_1",
+          "confidence_interval_lower": 56.721045908278256,
+          "confidence_interval_upper": 463.44725258038034,
+          "estimated_incremental_y": 64.72746729946141,
+          "estimated_lift_percentage": 9.8,
+          "point_error_incremental_y": -1.6811996342379416,
+          "point_lift_error": -0.2695400347593875,
+          "sign_recovery": true,
+          "true_incremental_y": 66.40866693369935,
+          "true_lift_percentage": 10.069540034759388,
+          "truth_in_interval": true
+        },
+        {
+          "cell_id": "cell_2",
+          "confidence_interval_lower": 102.31022026846946,
+          "confidence_interval_upper": 740.3869827178836,
+          "estimated_incremental_y": 104.8625273182671,
+          "estimated_lift_percentage": 18.4,
+          "point_error_incremental_y": 4.190490609548021,
+          "point_lift_error": 0.8444204156743993,
+          "sign_recovery": true,
+          "true_incremental_y": 100.67203670871908,
+          "true_lift_percentage": 17.5555795843256,
+          "truth_in_interval": false
+        }
+      ],
+      "inference_sealed_sha256": "84dfc872512b1620f5da2576fde1c03377b2f3b32af382e464b520d7f07dea4c",
+      "replication_seed": 1294631072,
+      "truth_sha256_revealed_after_inference": "81a8cd08b941812642b80add7c3af03046f4f59ecbaaefa9a27df3f743b222d8"
+    }
+  ],
+  "schema_version": 2,
+  "truth_boundary": "inference JSON validated and hashed before truth read"
+}

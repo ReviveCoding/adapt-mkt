@@ -1,0 +1,146 @@
+{
+  "actual_google_meridian": true,
+  "analyzer": {
+    "api": "meridian.analysis.analyzer.Analyzer.get_rhat",
+    "parameter_names": [
+      "alpha_m",
+      "alpha_om",
+      "beta_gm",
+      "beta_gom",
+      "beta_m",
+      "beta_om",
+      "contribution_n",
+      "contribution_om",
+      "ec_m",
+      "ec_om",
+      "eta_m",
+      "eta_om",
+      "gamma_c",
+      "gamma_gc",
+      "gamma_gn",
+      "gamma_n",
+      "knot_values",
+      "mu_t",
+      "roi_m",
+      "sigma",
+      "slope_m",
+      "slope_om",
+      "tau_g",
+      "xi_c",
+      "xi_n"
+    ],
+    "serialized_schema": "flat_finite_counts_and_extrema_v2"
+  },
+  "backend": "gpu",
+  "detected_paid_channels": [
+    "Channel0",
+    "Channel1",
+    "Channel2",
+    "Channel3",
+    "Channel4"
+  ],
+  "diagnostic_decision": {
+    "chains": 4,
+    "draws_per_chain": 250,
+    "finite_r_hat_count": 541,
+    "max_r_hat": 1.4422266483306885,
+    "min_ess_bulk": 49.0,
+    "min_ess_tail": 314.0,
+    "posterior_completed": true,
+    "promotable": false,
+    "reasons": [
+      "r_hat_threshold_failed",
+      "ess_bulk_threshold_failed"
+    ],
+    "status": "non_promotable",
+    "unavailable_r_hat_count": 7
+  },
+  "gpu_devices": [
+    "cuda:0"
+  ],
+  "inference_path": "artifacts/protocol_v2/locked/recovery_3/meridian_posterior_receipt.nc",
+  "inference_sha256": "099c83644e33093e7289d438a0d8e4fc9a3adcfc2aa581286e8e035f0d3cc222",
+  "input_geographies": 40,
+  "input_path": "artifacts/protocol_v2/locked/recovery_3/meridian_input_prefix_52.csv",
+  "input_periods": 52,
+  "input_sha256": "cc360fae53d1254571ced6e832be977764fdaab30d4dd8d018688f0c9e0cf418",
+  "jax_version": "0.11.1",
+  "meridian_version": "1.7.1",
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "protocol_status": "LOCKED",
+  "roi_summary": [
+    {
+      "ess_bulk": 391.0,
+      "ess_tail": 718.0,
+      "hdi_3%": 0.129,
+      "hdi_97%": 1.894,
+      "mcse_mean": 0.028,
+      "mcse_sd": 0.02,
+      "mean": 0.861,
+      "parameter": "roi_m[Channel0]",
+      "r_hat": 1.01,
+      "sd": 0.581
+    },
+    {
+      "ess_bulk": 371.0,
+      "ess_tail": 314.0,
+      "hdi_3%": 0.131,
+      "hdi_97%": 2.403,
+      "mcse_mean": 0.048,
+      "mcse_sd": 0.034,
+      "mean": 1.0,
+      "parameter": "roi_m[Channel1]",
+      "r_hat": 1.01,
+      "sd": 0.774
+    },
+    {
+      "ess_bulk": 924.0,
+      "ess_tail": 594.0,
+      "hdi_3%": 0.13,
+      "hdi_97%": 2.394,
+      "mcse_mean": 0.024,
+      "mcse_sd": 0.02,
+      "mean": 1.114,
+      "parameter": "roi_m[Channel2]",
+      "r_hat": 1.0,
+      "sd": 0.693
+    },
+    {
+      "ess_bulk": 49.0,
+      "ess_tail": 481.0,
+      "hdi_3%": 0.134,
+      "hdi_97%": 1.59,
+      "mcse_mean": 0.062,
+      "mcse_sd": 0.044,
+      "mean": 0.809,
+      "parameter": "roi_m[Channel3]",
+      "r_hat": 1.07,
+      "sd": 0.447
+    },
+    {
+      "ess_bulk": 105.0,
+      "ess_tail": 397.0,
+      "hdi_3%": 0.138,
+      "hdi_97%": 3.776,
+      "mcse_mean": 0.105,
+      "mcse_sd": 0.074,
+      "mean": 1.729,
+      "parameter": "roi_m[Channel4]",
+      "r_hat": 1.06,
+      "sd": 1.101
+    }
+  ],
+  "runtime_seconds": 282.8061114528682,
+  "sampling": {
+    "adapt": 250,
+    "burnin": 250,
+    "chains": 4,
+    "keep": 250,
+    "max_tree_depth": 7,
+    "posterior_seconds": 190.75950605701655,
+    "sample_posterior_completed": true,
+    "sample_prior_completed": true,
+    "seed": 4211614781
+  },
+  "schema_version": 2
+}

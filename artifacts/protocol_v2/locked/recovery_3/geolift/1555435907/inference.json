@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0.0",
+  "protocol_status": "LOCKED_OBSERVED_INFERENCE_SEALED",
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "actual_meta_geolift": true,
+  "package_name": "GeoLift",
+  "package_version": "2.7.5",
+  "package_commit": "db34ea4299ff0e28515ebac502b78c076c93c905",
+  "inference_input_path": "/mnt/c/Users/bjw-0/Downloads/adapt-mkt/artifacts/protocol_v2/locked/recovery_3/geolift/1555435907/observed.csv",
+  "inference_input_sha256": "fb81a49c10f8e28803278c5c11a77001fec4404d03dd441eda442a0fb6a37ed4",
+  "truth_input_received": false,
+  "cells": [
+    {
+      "cell_id": "cell_1",
+      "treated_locations": [
+        "geo_00"
+      ],
+      "treatment_start": 81,
+      "treatment_end": 92,
+      "lift_percentage": 5.5,
+      "incremental_y": 32.101343699389304,
+      "att": 2.675111974949115,
+      "p_value": 0,
+      "confidence_level": 0.95,
+      "confidence_interval_lower": 26.461996116084691,
+      "confidence_interval_upper": 232.70099344837004,
+      "statistical_test_type": "Positive",
+      "significance_status": "significant",
+      "prognostic_function": "none",
+      "warnings": [],
+      "fallback_status": "none"
+    },
+    {
+      "cell_id": "cell_2",
+      "treated_locations": [
+        "geo_01"
+      ],
+      "treatment_start": 81,
+      "treatment_end": 92,
+      "lift_percentage": 11.200000000000001,
+      "incremental_y": 62.90683399423699,
+      "att": 5.242236166186416,
+      "p_value": 0,
+      "confidence_level": 0.95,
+      "confidence_interval_lower": 58.182838733215931,
+      "confidence_interval_upper": 454.99844065898526,
+      "statistical_test_type": "Positive",
+      "significance_status": "significant",
+      "prognostic_function": "none",
+      "warnings": [],
+      "fallback_status": "none"
+    }
+  ],
+  "warnings": [],
+  "fallback_status": "none"
+}

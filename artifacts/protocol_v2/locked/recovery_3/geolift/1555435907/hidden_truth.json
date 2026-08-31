@@ -1,0 +1,27 @@
+{
+  "cells": {
+    "cell_1": {
+      "average_att_per_period": 3.1367459403454725,
+      "cumulative_incremental_y": 37.64095128414567,
+      "locations": [
+        "geo_00"
+      ],
+      "percent_lift": 6.543326759632836
+    },
+    "cell_2": {
+      "average_att_per_period": 4.886711987683879,
+      "cumulative_incremental_y": 58.64054385220655,
+      "locations": [
+        "geo_01"
+      ],
+      "percent_lift": 10.32062602105148
+    }
+  },
+  "observed_path": "artifacts/protocol_v2/locked/recovery_3/geolift/1555435907/observed.csv",
+  "observed_sha256": "fb81a49c10f8e28803278c5c11a77001fec4404d03dd441eda442a0fb6a37ed4",
+  "outcome_scale": 3.0,
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "protocol_status": "LOCKED_HIDDEN_UNTIL_INFERENCE_SEALED",
+  "replication_seed": 1555435907,
+  "selected_policy": "C5_certainty_equivalent_mpc"
+}

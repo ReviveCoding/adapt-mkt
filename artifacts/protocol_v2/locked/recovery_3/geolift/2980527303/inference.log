@@ -1,0 +1,10 @@
+STDOUT
+  Cell_A Lower_A Upper_A Cell_B Lower_B Upper_B Winner
+1 geo_00   40.36  337.61 geo_01   59.65  459.37   <NA>
+
+STDERR
+
+##################################
+##### Pairwise  Comparisons #####
+##################################
+

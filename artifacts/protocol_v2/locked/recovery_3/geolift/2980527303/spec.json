@@ -1,0 +1,22 @@
+{
+  "alpha": 0.05,
+  "cells": {
+    "cell_1": [
+      "geo_00"
+    ],
+    "cell_2": [
+      "geo_01"
+    ]
+  },
+  "confidence_intervals": true,
+  "fixed_effects": true,
+  "method": "conformal",
+  "model": "None",
+  "protocol_identity": "06227e08be9d07991750bc524d19db74cd139366f36491ce2ce5f8d08d567113",
+  "protocol_status": "LOCKED_OBSERVED_INFERENCE_SEALED",
+  "seed": 2980527303,
+  "simulations": 1000,
+  "statistical_test": "Positive",
+  "treatment_end": 92,
+  "treatment_start": 81
+}
