@@ -11,6 +11,15 @@ The project separates four evidence domains:
 
 These domains are not interchangeable. In particular, Criteo is not presented as direct validation of a sequential geo controller, and no offline result is described as production revenue impact.
 
+## Final technical report
+
+- [Read the complete technical report](FINAL_TECHNICAL_REPORT.md)
+- [Download the publication-formatted PDF](ADAPT-MKT_FINAL_TECHNICAL_REPORT.pdf)
+
+Protocol v2 completed with final verification `PASS`. In the locked primary comparison across 16 paired WorldTapes, BSSA did not outperform the strongest baseline: BSSA minus certainty-equivalent MPC was `-129.090`, with a 95% paired bootstrap interval of `[-252.796, 47.029]` and one-sided `p=0.932648`. The frozen rule therefore selected `C5_certainty_equivalent_mpc`.
+
+The project nevertheless demonstrated selected-case strengths. In protocol-v1 comparisons, BSSA materially outperformed trailing efficiency, myopic greedy, LinUCB, and Thompson allocation, while certainty-equivalent MPC remained the strongest overall controller. The evidence package also includes actual Meridian GPU sampling, actual GeoLift Multi-Cell inference, randomized Criteo uplift analysis, immutable protocol identities, terminal-failure preservation, CPU CI, and a self-hosted RTX 4090 GPU smoke test.
+
 ## Reproducible environment
 
 Python is locked by `uv.lock` for CPython 3.12. GPU work uses Meridian's JAX backend on WSL2 with `XLA_PYTHON_CLIENT_PREALLOCATE=false`. GeoLift runs through an isolated R 4.4 environment and a file-based Python/R subprocess boundary. Raw datasets are intentionally ignored; `data/manifests/datasets.json` records their exact identities and reproducible source URLs.
