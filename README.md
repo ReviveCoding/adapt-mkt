@@ -63,4 +63,4 @@ Do not run locked commands without the verified freeze tag. Each command indepen
 
 ## Outputs and claims
 
-Final results are generated from sealed JSON artifacts into `FINAL_TECHNICAL_REPORT.md`, `RESUME_EVIDENCE.md`, `CODEX_FINAL_SUMMARY.md`, and `artifacts/reports/claim_ledger.csv`. The claim ledger is authoritative for allowed wording and prohibited overstatement. Negative and null results are retained.
+The final technical report is generated from sealed JSON artifacts. The authoritative claim boundaries and negative results are preserved in `FINAL_TECHNICAL_REPORT.md` and `artifacts/reports/claim_ledger.csv`. The claim ledger is authoritative for allowed wording and prohibited overstatement. Negative and null results are retained.
