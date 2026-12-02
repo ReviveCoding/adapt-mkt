@@ -73,14 +73,27 @@ def git(*arguments: str, check_result: bool = True) -> subprocess.CompletedProce
     )
 
 
-def git_blob(commit: str, relative: str) -> bytes:
-    completed = subprocess.run(
-        ["git", "show", f"{commit}:{relative}"],
+def verify_git_blobs(commit: str, files: dict[str, str], tag: str) -> None:
+    # A single Git process serves the versioned byte streams in manifest order.
+    with subprocess.Popen(
+        ["git", "cat-file", "--batch", "-z"],
         cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    return completed.stdout
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    ) as process:
+        assert process.stdin is not None and process.stdout is not None
+        with process.stdin as requests, process.stdout as objects:
+            for path, expected in files.items():
+                requests.write(f"{commit}:{path}\0".encode())
+                requests.flush()
+                header = objects.readline().split()
+                if len(header) != 3 or header[1] != b"blob":
+                    raise AssertionError(f"{tag} expected a Git blob: {path}")
+                content = objects.read(int(header[2]))
+                if objects.read(1) != b"\n" or sha256_bytes(content) != expected:
+                    raise AssertionError(f"{tag} blob hash mismatch: {path}")
+        if process.wait():
+            raise RuntimeError(f"{tag} Git blob reader failed")
 
 
 def verify_manifest(relative: str, tag: str) -> dict[str, Any]:
@@ -101,9 +114,7 @@ def verify_manifest(relative: str, tag: str) -> dict[str, Any]:
     }
     check(stable_hash(payload) == manifest.get("protocol_identity"), f"{relative} identity")
     commit = EXPECTED_TAGS[tag]
-    for path, expected in files.items():
-        if sha256_bytes(git_blob(commit, str(path))) != expected:
-            raise AssertionError(f"{tag} blob hash mismatch: {path}")
+    verify_git_blobs(commit, files, tag)
     check(True, f"{tag} has {len(files)} valid frozen blob hashes")
     metadata = manifest.get("metadata")
     if isinstance(metadata, dict) and "dependency_lock_sha256" in metadata:
