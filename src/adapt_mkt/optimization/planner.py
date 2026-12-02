@@ -115,6 +115,46 @@ def _compiled_value_and_grad(
     return jax.jit(jax.value_and_grad(loss, has_aux=True))
 
 
+@cache
+def _compiled_adam(value_and_grad: Any, steps: int, learning_rate: float) -> Any:
+    """Keep the Adam trajectory and the best *evaluated* iterate on the device."""
+    import jax
+    import jax.numpy as jnp
+
+    @jax.jit
+    def solve(raw: Any, *objective_args: Any) -> tuple[Any, ...]:
+        zeros = jnp.zeros_like(raw)
+        init = (
+            raw,
+            zeros,
+            zeros,
+            raw,
+            jnp.asarray(jnp.inf, raw.dtype),
+            jnp.zeros(3, raw.dtype),
+            jnp.asarray(True),
+        )
+
+        def advance(i: Any, state: tuple[Any, ...]) -> tuple[Any, ...]:
+            current, m, v, best, best_loss, best_aux, finite = state
+            (loss, aux), gradient = value_and_grad(current, *objective_args)
+            better = loss < best_loss
+            best = jnp.where(better, current, best)
+            best_loss = jnp.where(better, loss, best_loss)
+            best_aux = jnp.where(better, jnp.stack(aux), best_aux)
+            finite = finite & jnp.isfinite(loss) & jnp.all(jnp.isfinite(gradient))
+            m = 0.9 * m + 0.1 * gradient
+            v = 0.999 * v + 0.001 * jnp.square(gradient)
+            corrected_m = m / (1.0 - 0.9 ** (i + 1))
+            corrected_v = v / (1.0 - 0.999 ** (i + 1))
+            updated = current - learning_rate * corrected_m / (jnp.sqrt(corrected_v) + 1e-8)
+            return updated, m, v, best, best_loss, best_aux, finite
+
+        _, _, _, best, best_loss, best_aux, finite = jax.lax.fori_loop(0, steps, advance, init)
+        return best, best_loss, best_aux, finite
+
+    return solve
+
+
 def optimize_plan(
     posterior_mean: FloatArray,
     posterior_covariance: FloatArray,
@@ -130,6 +170,7 @@ def optimize_plan(
 ) -> PlanResult:
     """Optimize a receding-horizon plan using projected Adam and JAX gradients.
 
+    Objective and diagnostics describe the selected pre-projection iterate.
     Posterior scenario draws are fixed for the optimization call. Separate caller
     seeds must be used for out-of-sample scenario evaluation.
     """
@@ -186,35 +227,15 @@ def optimize_plan(
         constraints.equality,
     )
     raw = jnp.asarray(parameters, dtype=jnp.float32)
-    first_moment = jnp.zeros_like(raw)
-    second_moment = jnp.zeros_like(raw)
-    best_raw = raw
-    best_loss = float("inf")
-    best_aux: tuple[float, float, float] = (0.0, 0.0, 0.0)
-    for step in range(1, config.steps + 1):
-        (current_loss, aux), gradient = value_and_grad(
-            raw,
-            jdraws,
-            jadstock,
-            jprevious,
-            jcosts,
-            jmask,
-            jdecay,
-            jhalf,
-            jnp.asarray(period_targets, dtype=jnp.float32),
-        )
-        if not bool(jnp.isfinite(current_loss)) or not bool(jnp.all(jnp.isfinite(gradient))):
-            raise FloatingPointError("planner encountered NaN or Inf")
-        first_moment = 0.9 * first_moment + 0.1 * gradient
-        second_moment = 0.999 * second_moment + 0.001 * jnp.square(gradient)
-        corrected_m = first_moment / (1.0 - 0.9**step)
-        corrected_v = second_moment / (1.0 - 0.999**step)
-        raw = raw - config.learning_rate * corrected_m / (jnp.sqrt(corrected_v) + 1e-8)
-        scalar_loss = float(current_loss.block_until_ready())
-        if scalar_loss < best_loss:
-            best_loss = scalar_loss
-            best_raw = raw
-            best_aux = (float(aux[0]), float(aux[1]), float(aux[2]))
+    jtargets = jnp.asarray(period_targets, dtype=jnp.float32)
+    optimize = _compiled_adam(value_and_grad, config.steps, config.learning_rate)
+    best_raw, loss, aux, finite = optimize(
+        raw, jdraws, jadstock, jprevious, jcosts, jmask, jdecay, jhalf, jtargets
+    )
+    if not bool(finite):
+        raise FloatingPointError("planner encountered NaN or Inf")
+    best_loss = float(loss)
+    best_aux = tuple(float(value) for value in aux)
     masked = jnp.where(jmask, best_raw, -1e9).reshape(horizon, cells)
     if constraints.equality:
         weights = jax.nn.softmax(masked, axis=1)
