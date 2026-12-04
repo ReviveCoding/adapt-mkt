@@ -64,3 +64,14 @@ Do not run locked commands without the verified freeze tag. Each command indepen
 ## Outputs and claims
 
 The final technical report is generated from sealed JSON artifacts. The authoritative claim boundaries and negative results are preserved in `FINAL_TECHNICAL_REPORT.md` and `artifacts/reports/claim_ledger.csv`. The claim ledger is authoritative for allowed wording and prohibited overstatement. Negative and null results are retained.
+
+
+### Sampling Criteo rows for new experiments
+
+From an installed checkout, run the command below with a new output filename. Each row's split, sampling key and final position match the frozen ingestion code. The bounded merge copies only the selected feature rows.
+
+```bash
+python -m adapt_mkt.uplift.sample data/raw/criteo-uplift-v2.1.csv.gz train_sample.npz --split train --split-seed 3101 --maximum-rows 100000
+```
+
+Python callers can import `load_split` from `adapt_mkt.uplift.sample`. Existing protocol entry points continue to use the implementation identified by the freeze manifest.
