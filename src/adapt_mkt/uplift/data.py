@@ -81,6 +81,27 @@ def stream_criteo(
         )
 
 
+def _gather_sample(left: UpliftBatch, right: UpliftBatch, selected: np.ndarray) -> UpliftBatch:
+    boundary = left.features.shape[0]
+    from_left = selected < boundary
+    left_rows = selected[from_left]
+    right_rows = selected[~from_left] - boundary
+
+    def gather(left_array: np.ndarray, right_array: np.ndarray) -> np.ndarray:
+        result = np.empty((len(selected), *left_array.shape[1:]), dtype=left_array.dtype)
+        result[from_left] = left_array[left_rows]
+        result[~from_left] = right_array[right_rows]
+        return result
+
+    return UpliftBatch(
+        gather(left.features, right.features),
+        gather(left.treatment, right.treatment),
+        gather(left.conversion, right.conversion),
+        gather(left.visit, right.visit),
+        gather(left.row_indices, right.row_indices),
+    )
+
+
 def load_split(
     path: Path,
     split: Split,
@@ -111,25 +132,7 @@ def load_split(
             all_keys = np.concatenate([item[0] for item in batches])
             take = min(maximum_rows, all_keys.size)
             selected = np.argpartition(all_keys, take - 1)[:take]
-            left, right = batches[0][1], batches[1][1]
-            boundary = left.features.shape[0]
-            from_left = selected < boundary
-            left_rows = selected[from_left]
-            right_rows = selected[~from_left] - boundary
-
-            def gather(left_array: np.ndarray, right_array: np.ndarray) -> np.ndarray:
-                result = np.empty((len(selected), *left_array.shape[1:]), dtype=left_array.dtype)
-                result[from_left] = left_array[left_rows]
-                result[~from_left] = right_array[right_rows]
-                return result
-
-            merged = UpliftBatch(
-                gather(left.features, right.features),
-                gather(left.treatment, right.treatment),
-                gather(left.conversion, right.conversion),
-                gather(left.visit, right.visit),
-                gather(left.row_indices, right.row_indices),
-            )
+            merged = _gather_sample(batches[0][1], batches[1][1], selected)
             batches = [(all_keys[selected], merged)]
     if not batches:
         raise ValueError(f"no rows loaded for split {split}")
