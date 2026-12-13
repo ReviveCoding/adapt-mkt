@@ -18,7 +18,7 @@ These domains are not interchangeable. In particular, Criteo is not presented as
 
 Protocol v2 completed with final verification `PASS`. In the locked primary comparison across 16 paired WorldTapes, BSSA did not outperform the strongest baseline: BSSA minus certainty-equivalent MPC was `-129.090`, with a 95% paired bootstrap interval of `[-252.796, 47.029]` and one-sided `p=0.932648`. The frozen rule therefore selected `C5_certainty_equivalent_mpc`.
 
-The project nevertheless demonstrated selected-case strengths. In protocol-v1 comparisons, BSSA materially outperformed trailing efficiency, myopic greedy, LinUCB, and Thompson allocation, while certainty-equivalent MPC remained the strongest overall controller. The evidence package also includes actual Meridian GPU sampling, actual GeoLift Multi-Cell inference, randomized Criteo uplift analysis, immutable protocol identities, terminal-failure preservation, CPU CI, and a self-hosted RTX 4090 GPU smoke test.
+Protocol-v1 results involving trailing efficiency (C1) or LinUCB (C3) are historical. Their original replay exposed immediate, noise-free rewards. Re-estimate those comparisons under a new protocol before using them as evidence. Corrected replay supplies only released, noisy feedback associated with the original action. The locked protocol-v2 MPC comparison did not use either feedback learner. The evidence package also includes actual Meridian GPU sampling, actual GeoLift Multi-Cell inference, randomized Criteo uplift analysis, immutable protocol identities, terminal-failure preservation, CPU CI, and a self-hosted RTX 4090 GPU smoke test.
 
 ## Reproducible environment
 
