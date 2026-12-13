@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -22,7 +23,9 @@ from adapt_mkt.simulator.world import WorldTape
 class _PendingObservation:
     release_period: int
     design: np.ndarray
-    observed_increment: float
+    state: ObservableState
+    action: np.ndarray
+    feedback: StepObservation | None
 
 
 class GeoChannelEnvironment:
@@ -37,6 +40,7 @@ class GeoChannelEnvironment:
         prior_mean: np.ndarray | None = None,
         prior_variance: float = 0.25,
         online_update: bool = True,
+        on_release: Callable[[ObservableState, np.ndarray, StepObservation], None] | None = None,
     ) -> None:
         if tape.latent_effectiveness.shape != (config.periods, *config.shape):
             raise ValueError("WorldTape shape does not match simulator configuration")
@@ -62,7 +66,10 @@ class GeoChannelEnvironment:
         self.remaining_budget = config.horizon_budget
         self.adstock = np.zeros(config.shape, dtype=float)
         self.previous_allocation = np.zeros(config.shape, dtype=float)
+        if config.outcome_delay < 0:
+            raise ValueError("outcome_delay must be nonnegative")
         self.online_update = online_update
+        self.on_release = on_release
         self.pending: list[_PendingObservation] = []
         self.total_spend = 0.0
         self.total_incremental_kpi = 0.0
@@ -72,8 +79,10 @@ class GeoChannelEnvironment:
         matured = [item for item in self.pending if item.release_period <= self.period]
         self.pending = [item for item in self.pending if item.release_period > self.period]
         for item in matured:
-            if self.online_update:
-                self.belief.update(item.design, item.observed_increment)
+            if self.online_update and item.feedback is not None:
+                self.belief.update(item.design, item.feedback.incremental_kpi)
+                if self.on_release is not None:
+                    self.on_release(item.state, item.action, item.feedback)
 
     def observable_state(self, *, equality: bool = True) -> ObservableState:
         """Construct a copy-only truth-free state for the current period."""
@@ -133,14 +142,29 @@ class GeoChannelEnvironment:
         observed = baseline + increment + float(self._tape.observation_noise[self.period])
         missing = bool(self._tape.missingness[self.period])
         observed_total = None if missing else observed
+        spend = float(action.sum())
+        # The evaluator keeps the true reward. Learners receive only the same
+        # noisy increment used by the belief filter, at its release boundary.
+        feedback = None
         if not missing:
-            item = _PendingObservation(
+            feedback = StepObservation(
+                observed_total_kpi=observed,
+                baseline_kpi=baseline,
+                incremental_kpi=observed - baseline,
+                monetary_value=(observed - baseline) * self.config.value_per_kpi,
+                spend=spend,
+                missing=False,
+            )
+        # Keep missing outcomes in the count until release as well.
+        self.pending.append(
+            _PendingObservation(
                 release_period=self.period + self.config.outcome_delay + 1,
                 design=response.reshape(-1).copy(),
-                observed_increment=observed - baseline,
+                state=state,
+                action=action.copy(),
+                feedback=feedback,
             )
-            self.pending.append(item)
-        spend = float(action.sum())
+        )
         value = increment * self.config.value_per_kpi
         self.remaining_budget -= spend
         if self.remaining_budget < -1e-7:
