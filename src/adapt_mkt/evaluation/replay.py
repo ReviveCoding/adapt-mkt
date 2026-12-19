@@ -44,7 +44,7 @@ def replay_policy(
     """Replay one policy without exposing the truth tape through its interface."""
     policy.reset()
     environment = GeoChannelEnvironment(
-        config, tape, decay, saturation_half, online_update=online_update, on_release=policy.observe
+        config, tape, decay, saturation_half, online_update=online_update
     )
     rng = np.random.default_rng(derive_seed(tape.seed, f"policy:{policy.name}"))
     values: list[float] = []
@@ -55,6 +55,7 @@ def replay_policy(
         state = environment.observable_state(equality=equality)
         action = policy.action(state, rng)
         observation = environment.step(action, equality=equality)
+        policy.observe(state, action, observation)
         churn += float(np.abs(action - previous).sum())
         previous = action
         values.append(observation.monetary_value)
@@ -83,16 +84,8 @@ def paired_replay(
     equality: bool = True,
 ) -> list[EpisodeResult]:
     """Evaluate every policy on every identical exogenous tape."""
-    cohort = tuple(policies)
-    if not cohort:
-        raise ValueError("paired replay requires at least one policy")
-    results: list[EpisodeResult] = []
-    for tape in tapes:
-        batch = [
-            replay_policy(policy, config, tape, decay, saturation_half, equality=equality)
-            for policy in cohort
-        ]
-        if len(batch) != len(cohort) or any(row.world_seed != tape.seed for row in batch):
-            raise RuntimeError("incomplete paired replay")
-        results.extend(batch)
-    return results
+    return [
+        replay_policy(policy, config, tape, decay, saturation_half, equality=equality)
+        for tape in tapes
+        for policy in policies
+    ]

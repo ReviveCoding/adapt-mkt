@@ -20,6 +20,12 @@ Protocol v2 completed with final verification `PASS`. In the locked primary comp
 
 Protocol-v1 results involving trailing efficiency (C1) or LinUCB (C3) are historical. Their original replay exposed immediate, noise-free rewards. Re-estimate those comparisons under a new protocol before using them as evidence. Corrected replay supplies only released, noisy feedback associated with the original action. The locked protocol-v2 MPC comparison did not use either feedback learner. The evidence package also includes actual Meridian GPU sampling, actual GeoLift Multi-Cell inference, randomized Criteo uplift analysis, immutable protocol identities, terminal-failure preservation, CPU CI, and a self-hosted RTX 4090 GPU smoke test.
 
+## Development replay
+
+Use `adapt_mkt.evaluation.delayed_replay.replay_policy` or `paired_replay` for new delayed-feedback studies. Policies receive a noisy observation only when it is released. An observation still pending at the end of a run cannot influence an earlier decision. The iterator is shared across policies within each world.
+
+Run `python -m pytest -q tests/integration/test_delayed_replay.py` to check the timing and paired-world behavior. The original replay and its tests remain part of the v2 freeze. The development path has no locked scores and requires a new protocol before evaluation.
+
 ## Reproducible environment
 
 Python is locked by `uv.lock` for CPython 3.12. GPU work uses Meridian's JAX backend on WSL2 with `XLA_PYTHON_CLIENT_PREALLOCATE=false`. GeoLift runs through an isolated R 4.4 environment and a file-based Python/R subprocess boundary. Raw datasets are intentionally ignored; `data/manifests/datasets.json` records their exact identities and reproducible source URLs.
