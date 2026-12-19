@@ -38,6 +38,17 @@ uv run adapt-mkt quality
 
 The Makefile exposes formatting, linting, typing, testing, development, uplift, Meridian, and final verification tasks. GitHub Actions runs the CPU quality gate. GPU and R experiments remain explicit local pipeline stages because hosted CI does not provide the qualified hardware/environment.
 
+### GeoLift on a different host
+
+Set `ADAPT_MKT_RSCRIPT` to the absolute path of the qualified R 4.4 executable before using the E11 development command or either E12 runner. If your environment is under `~/.micromamba`, check the version in the same shell.
+
+```bash
+export ADAPT_MKT_RSCRIPT="$HOME/.micromamba/envs/adapt-mkt-r/bin/Rscript"
+"$ADAPT_MKT_RSCRIPT" --version
+```
+
+The version check does not run GeoLift. The [v2 freeze manifest](artifacts/protocol_v2/freeze/freeze_manifest_v2_recovery_3.json) covers the original host settings in `configs/protocol_v2/compute.yaml`, the CLI and both E12 scripts. Leave those files unchanged. The override selects the R interpreter and leaves the locked-run checks in force.
+
 ## Protocol lifecycle
 
 Development artifacts live under `artifacts/development/`. Q1-Q7 must pass before `configs/locked_protocol.yaml` is hashed into `artifacts/freeze/freeze_manifest.json`, committed, and annotated with `protocol-freeze-v1`. A locked-start receipt is then written before held-out outcomes are accessed. Every heavy locked seed-policy unit is checkpointed atomically and valid units are never rerun.
