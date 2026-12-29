@@ -63,7 +63,9 @@ Do not run locked commands without the verified freeze tag. Each command indepen
 
 ## Outputs and claims
 
-The final technical report is generated from sealed JSON artifacts. The authoritative claim boundaries and negative results are preserved in `FINAL_TECHNICAL_REPORT.md` and `artifacts/reports/claim_ledger.csv`. The claim ledger is authoritative for allowed wording and prohibited overstatement. Negative and null results are retained.
+The [final technical report](FINAL_TECHNICAL_REPORT.md) draws on sealed JSON artifacts and retains negative and null results. The [protocol v2 report](PROTOCOL_V2_FINAL_REPORT.md) gives the locked BSSA comparison and the reason for retaining certainty-equivalent MPC.
+
+The [original report generator](scripts/generate_reports.py) writes `artifacts/reports/claim_ledger.csv` from the required artifacts. The ledger specifies which claims the results support. This checkout does not include the generated CSV.
 
 
 ### Sampling Criteo rows for new experiments
