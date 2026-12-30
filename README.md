@@ -1,6 +1,8 @@
 # ADAPT-MKT
 
-ADAPT-MKT is a reproducible research system for posterior-aware, risk-sensitive, receding-horizon marketing allocation. Its proposed BSSA policy is stochastic model-predictive control; it is not an exact POMDP solver or Bayes-adaptive optimum.
+Does accounting for uncertainty improve repeated advertising budget decisions? ADAPT-MKT uses posterior samples to plan and revise allocations with a risk-sensitive stochastic controller (BSSA). Across 16 paired simulations, BSSA showed no clear advantage over certainty-equivalent model predictive control, so the study retained the simpler policy. [Protocol v2 results](PROTOCOL_V2_FINAL_REPORT.md)
+
+BSSA approximates the sequential decision problem with a receding horizon. It provides no guarantee of an exact POMDP solution or Bayes-optimal allocation.
 
 The project separates four evidence domains:
 
